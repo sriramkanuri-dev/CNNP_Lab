@@ -1,0 +1,132 @@
+                                CNNP- Skill 15
+                                        Koushik
+
+LONGEST-PREFIX MATCHING, SHORTEST-PATH FIRST, AND
+COUNT-TO-INFINITY – Select routes by prefix length, recompute shortest
+paths after a failure and reproduce a two-router distance-vector loop.
+Python 3 • Routing simulation • Run skill15.py with a stage number.
+
+STAGE 1 — Build a routing table
+Create five overlapping routes, including a default route. Each entry maps an IPv4
+network to a next-hop label.
+python3 skill15.py 1
+
+
+
+
+STAGE 2 — Select the longest matching prefix
+Find all routes containing 10.15.4.150. Sort them by descending prefix length and
+select the first one.
+python3 skill15.py 2
+
+
+
+
+Observation — All five entries match the destination. The /25 is the most specific
+prefix, so the forwarding decision uses R4.
+
+Koushik / CNNP Skill 15                                                        1/5
+STAGE 3 — Test subnet boundaries
+Compare adjacent addresses on opposite sides of the /25 boundary. Try
+increasingly broad matches and an address outside 10.0.0.0/8.
+python3 skill15.py 3
+
+
+
+
+STAGE 4 — Withdraw the most specific route
+Delete the /25 from the model and repeat the lookup for 10.15.4.150. Check that R3
+now handles the destination.
+python3 skill15.py 4
+
+
+
+
+Observation — With the /25 withdrawn, the /24 becomes the most specific
+remaining match. The default route is still available for unrelated destinations.
+
+
+
+
+Koushik / CNNP Skill 15                                                             2/5
+STAGE 5 — Construct a weighted network
+Use five routers and seven bidirectional links with positive costs. The number in
+parentheses is the cost of the link to that neighbour.
+python3 skill15.py 5
+
+
+
+
+STAGE 6 — Run Dijkstra’s algorithm from A
+Start with cost zero at A. Repeatedly finalize the lowest-cost candidate and add its
+links to the remaining candidates.
+python3 skill15.py 6
+
+
+
+
+Observation — The path A–B–C–D–E costs 2 + 1 + 1 + 2 = 6. The route through
+B reaches C more cheaply than the direct A–C link.
+
+                               B             5              D
+                   2
+        A                      1             1                         2
+                   5
+                               C                        6                            E
+
+              The heavier links mark the shortest path from A to E before failure.
+
+
+
+
+Koushik / CNNP Skill 15                                                                  3/5
+STAGE 7 — Remove the C–D link
+Recompute all paths with C–D removed. Compare the old and new costs. Paths
+with equal total cost may have different next hops.
+python3 skill15.py 7
+
+
+
+
+STAGE 8 — Reproduce a stale advertisement
+Use a separate distance-vector example. A initially reaches X with cost 1. B learns
+cost 2 through A. A loses its direct route, then accepts B’s stale metric.
+python3 skill15.py 8
+
+
+
+
+Observation — A now believes X is reachable through B, while B still depends on
+A. Alternating updates add one hop at a time.
+
+
+
+
+Koushik / CNNP Skill 15                                                         4/5
+STAGE 9 — Observe the unreachable metric
+Cap each learned metric at 16, the unreachable value in RIP. Continue alternating
+updates until both routers report 16.
+python3 skill15.py 9
+
+
+
+
+STAGE 10 — Apply poisoned reverse
+When B advertises back to the neighbour from which it learned X, replace the
+reported metric with 16. Recalculate both routes after the same failure.
+python3 skill15.py 10
+
+
+
+
+RESULT — Longest-prefix matching selected R4 before withdrawal and R3
+afterward. Removing C–D raised the cost to E from 6 to 9. The two-router loop
+took 15 updates to reach infinity. Poisoned reverse prevented the false route in this
+example.
+IETF RFC 2453 • RIP Version 2 and poisoned reverse
+
+
+
+
+Koushik / CNNP Skill 15                                                           5/5
+
