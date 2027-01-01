@@ -1,0 +1,8 @@
+                                CNNP- Skill 11
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+SLOW START, AIMD CONVERGENCE, AND BUFFER SIZING – Analyze TCP
+slow start and AIMD congestion control, observe congestion-window convergence,
+and evaluate buffer-sizing effects.
+
