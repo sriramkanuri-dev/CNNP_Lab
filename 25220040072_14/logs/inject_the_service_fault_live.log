@@ -1,0 +1,13 @@
+DHCP
+$ ip netns exec cnnp-2e217cc3-server dhcpd -t -cf /tmp/cnnp-2e217cc3waybuyy4/dhcpd.conf
+Internet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+Not searching LDAP since ldap-server, ldap-port and ldap-base-dn were not specified in the config file
+Config file: /tmp/cnnp-2e217cc3waybuyy4/dhcpd.conf
+Database file: /var/lib/dhcp/dhcpd.leases
+PID file: /var/run/dhcpd.pid
+Source compiled to use binary-leases
+
+STAGE COMPLETED

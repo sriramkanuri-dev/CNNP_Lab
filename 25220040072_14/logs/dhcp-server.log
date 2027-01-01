@@ -1,0 +1,18 @@
+Internet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+Not searching LDAP since ldap-server, ldap-port and ldap-base-dn were not specified in the config file
+Config file: /tmp/cnnp-2e217cc3waybuyy4/dhcpd.conf
+Database file: /tmp/cnnp-2e217cc3waybuyy4/leases
+PID file: /tmp/cnnp-2e217cc3waybuyy4/server.pid
+Source compiled to use binary-leases
+Wrote 0 leases to leases file.
+Listening on LPF/veth-server/d6:c9:74:ce:ce:2b/192.168.10.0/24
+Sending on   LPF/veth-server/d6:c9:74:ce:ce:2b/192.168.10.0/24
+Sending on   Socket/fallback/fallback-net
+Server starting service.
+DHCPDISCOVER from 42:d0:a6:1c:e1:e3 via veth-server
+DHCPOFFER on 192.168.10.100 to 42:d0:a6:1c:e1:e3 via veth-server
+DHCPREQUEST for 192.168.10.100 (192.168.10.1) from 42:d0:a6:1c:e1:e3 via veth-server
+DHCPACK on 192.168.10.100 to 42:d0:a6:1c:e1:e3 via veth-server

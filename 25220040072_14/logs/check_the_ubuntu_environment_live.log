@@ -1,0 +1,11 @@
+DHCP
+$ uname -r
+7.3.11-arch1-2
+
+$ dhcpd --version
+isc-dhcpd-4.4.3-P1
+
+$ dhclient --version
+isc-dhclient-4.4.3-P1
+
+STAGE COMPLETED

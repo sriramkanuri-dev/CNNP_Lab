@@ -1,0 +1,11 @@
+DHCP
+$ ip netns exec cnnp-2e217cc3-client ip -4 addr show dev veth-client
+2: veth-client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns cnnp-2e217cc3-server
+    inet 192.168.10.100/24 scope global veth-client
+       valid_lft forever preferred_lft forever
+
+$ ip netns exec cnnp-2e217cc3-client ip route
+default via 192.168.10.1 dev veth-client 
+192.168.10.0/24 dev veth-client proto kernel scope link src 192.168.10.100 
+
+STAGE COMPLETED

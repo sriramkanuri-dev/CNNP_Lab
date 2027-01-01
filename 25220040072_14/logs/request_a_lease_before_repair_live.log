@@ -1,0 +1,16 @@
+DHCP
+$ ip netns exec cnnp-2e217cc3-client dhclient -1 -v -cf /tmp/cnnp-2e217cc3waybuyy4/dhclient.conf -lf /tmp/cnnp-2e217cc3waybuyy4/client.leases -pf /tmp/cnnp-2e217cc3waybuyy4/client.pid -sf /tmp/cnnp-2e217cc3waybuyy4/hook veth-client
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/veth-client/42:d0:a6:1c:e1:e3
+Sending on   LPF/veth-client/42:d0:a6:1c:e1:e3
+Sending on   Socket/fallback
+DHCPDISCOVER on veth-client to 255.255.255.255 port 67 interval 5
+DHCPDISCOVER on veth-client to 255.255.255.255 port 67 interval 3
+No DHCPOFFERS received.
+Unable to obtain a lease on first try.  Exiting.
+
+STAGE COMPLETED

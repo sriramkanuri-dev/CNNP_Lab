@@ -1,0 +1,11 @@
+DHCP
+$ ip netns exec cnnp-2e217cc3-client ip link show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: veth-client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 42:d0:a6:1c:e1:e3 brd ff:ff:ff:ff:ff:ff link-netns cnnp-2e217cc3-server
+
+$ ip netns exec cnnp-2e217cc3-server ss -lun
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+
+STAGE COMPLETED

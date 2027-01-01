@@ -1,0 +1,10 @@
+DHCP
+$ ip link add veth-client netns cnnp-2e217cc3-client type veth peer name veth-server netns cnnp-2e217cc3-server
+
+$ ip netns exec cnnp-2e217cc3-client ip link set veth-client up
+
+$ ip netns exec cnnp-2e217cc3-server ip addr add 192.168.10.1/24 dev veth-server
+
+$ ip netns exec cnnp-2e217cc3-server ip link set veth-server up
+
+STAGE COMPLETED

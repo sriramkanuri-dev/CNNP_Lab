@@ -1,0 +1,13 @@
+DHCP
+$ ip netns exec cnnp-2e217cc3-client ping -c 4 192.168.10.1
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.044 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.061 ms
+64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=0.076 ms
+64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=0.054 ms
+
+--- 192.168.10.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3062ms
+rtt min/avg/max/mdev = 0.044/0.058/0.076/0.011 ms
+
+STAGE COMPLETED

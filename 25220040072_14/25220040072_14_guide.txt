@@ -1,0 +1,132 @@
+                                CNNP- Skill 14
+                                        Koushik
+
+DHCP CONFIGURATION AND TROUBLESHOOTING – Configure the
+DHCP client and server from the Skill 14 guide. Diagnose a missing lease and
+verify the repair.
+Ubuntu on WSL 2 • Isolated virtual network • Run all stages with sudo bash run-lab.sh 14.
+
+STAGE 1 — Check the Ubuntu environment
+Check the Linux kernel and ISC DHCP versions. Create separate client and server
+network namespaces to keep DHCP traffic on the lab link.
+python3 skill14.py 1
+
+
+
+
+STAGE 2 — Build the Ethernet link
+Connect veth-client to veth-server. Bring both ends up and assign 192.168.10.1/24
+to the server. Leave the client without a static IPv4 address.
+python3 skill14.py 2
+
+
+
+
+Observation — The client has a working link but no IPv4 address. This is the
+expected state before requesting a lease.
+
+
+
+
+Koushik / CNNP Skill 14                                                                 1/5
+STAGE 3 — Configure the address pool
+Define the subnet, the router address and a pool of eleven addresses. Set a
+600-second default lease and a 1,200-second maximum.
+python3 skill14.py 3
+
+
+
+
+STAGE 4 — Inject the service fault
+Run the server configuration check without starting the service. Leave the interface
+up so the failure is isolated to DHCP availability.
+python3 skill14.py 4
+
+
+
+
+Observation — The configuration passes its syntax check. No process has yet
+started answering client broadcasts.
+
+
+
+
+Koushik / CNNP Skill 14                                                         2/5
+STAGE 5 — Request a lease before repair
+Run the ISC client with a short discovery timeout. Inspect repeated
+DHCPDISCOVER attempts and check whether the client received an IPv4 address.
+python3 skill14.py 5
+
+
+
+
+STAGE 6 — Identify the failing component
+Check the client link state and list UDP listeners on the server at port 67. Compare
+the empty socket table with the failed discovery.
+python3 skill14.py 6
+
+
+
+
+Observation — The interface is up, but the server has no listener on UDP port 67.
+The discovery messages cannot receive an offer.
+
+
+
+
+Koushik / CNNP Skill 14                                                          3/5
+STAGE 7 — Start the DHCP server
+Bind the ISC server to veth-server using the validated configuration and a
+temporary lease database. Check that port 67 is now open.
+python3 skill14.py 7
+
+
+
+
+STAGE 8 — Retry the client request
+Run the client again. Follow the Discover, Offer, Request and ACK messages. The
+lease hook applies only the address and route inside the client namespace.
+python3 skill14.py 8
+
+
+
+
+Observation — The server offered 192.168.10.100. The client requested that
+address and the server acknowledged the lease.
+
+         Client                                                      Server
+                                    DISCOVER
+                                      OFFER
+                                     REQUEST
+                                       ACK
+
+
+
+
+Koushik / CNNP Skill 14                                                       4/5
+STAGE 9 — Check the lease and gateway
+Compare the assigned prefix and default route with the server configuration. Match
+the client hardware address to the server’s lease messages.
+python3 skill14.py 9
+
+
+
+
+STAGE 10 — Test connectivity and clean up
+Send four ICMP echo requests to 192.168.10.1. Stop the two lab processes and
+release the temporary namespaces.
+python3 skill14.py 10
+
+
+
+
+RESULT — The first request failed because the DHCP service was stopped.
+Starting the server restored the lease exchange. The client obtained
+192.168.10.100/24 and received all four ping replies.
+IETF RFC 2131 • Dynamic Host Configuration Protocol
+
+
+
+
+Koushik / CNNP Skill 14                                                        5/5
+

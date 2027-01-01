@@ -1,0 +1,9 @@
+DHCP
+$ ip netns exec cnnp-2e217cc3-server ss -lun
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+UNCONN 0      0            0.0.0.0:67        0.0.0.0:*
+
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+UNCONN 0      0            0.0.0.0:67        0.0.0.0:*
+
+STAGE COMPLETED

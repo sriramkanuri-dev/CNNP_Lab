@@ -1,0 +1,142 @@
+Command: ['sudo', '--', '/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/live.py', '14', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_14/logs']
+$ ip netns add cnnp-2e217cc3-client
+
+$ ip netns exec cnnp-2e217cc3-client ip link set lo up
+
+$ ip netns add cnnp-2e217cc3-server
+
+$ ip netns exec cnnp-2e217cc3-server ip link set lo up
+
+DHCP
+$ uname -r
+7.3.11-arch1-2
+
+$ dhcpd --version
+isc-dhcpd-4.4.3-P1
+
+$ dhclient --version
+isc-dhclient-4.4.3-P1
+
+STAGE COMPLETED
+
+DHCP
+$ ip link add veth-client netns cnnp-2e217cc3-client type veth peer name veth-server netns cnnp-2e217cc3-server
+
+$ ip netns exec cnnp-2e217cc3-client ip link set veth-client up
+
+$ ip netns exec cnnp-2e217cc3-server ip addr add 192.168.10.1/24 dev veth-server
+
+$ ip netns exec cnnp-2e217cc3-server ip link set veth-server up
+
+STAGE COMPLETED
+
+DHCP
+authoritative; default-lease-time 600; max-lease-time 1200; subnet 192.168.10.0 netmask 255.255.255.0 { range 192.168.10.100 192.168.10.110; option routers 192.168.10.1; }
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-server dhcpd -t -cf /tmp/cnnp-2e217cc3waybuyy4/dhcpd.conf
+Internet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+Not searching LDAP since ldap-server, ldap-port and ldap-base-dn were not specified in the config file
+Config file: /tmp/cnnp-2e217cc3waybuyy4/dhcpd.conf
+Database file: /var/lib/dhcp/dhcpd.leases
+PID file: /var/run/dhcpd.pid
+Source compiled to use binary-leases
+
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-client dhclient -1 -v -cf /tmp/cnnp-2e217cc3waybuyy4/dhclient.conf -lf /tmp/cnnp-2e217cc3waybuyy4/client.leases -pf /tmp/cnnp-2e217cc3waybuyy4/client.pid -sf /tmp/cnnp-2e217cc3waybuyy4/hook veth-client
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/veth-client/42:d0:a6:1c:e1:e3
+Sending on   LPF/veth-client/42:d0:a6:1c:e1:e3
+Sending on   Socket/fallback
+DHCPDISCOVER on veth-client to 255.255.255.255 port 67 interval 5
+DHCPDISCOVER on veth-client to 255.255.255.255 port 67 interval 3
+No DHCPOFFERS received.
+Unable to obtain a lease on first try.  Exiting.
+
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-client ip link show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: veth-client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 42:d0:a6:1c:e1:e3 brd ff:ff:ff:ff:ff:ff link-netns cnnp-2e217cc3-server
+
+$ ip netns exec cnnp-2e217cc3-server ss -lun
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-server ss -lun
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+UNCONN 0      0            0.0.0.0:67        0.0.0.0:*
+
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+UNCONN 0      0            0.0.0.0:67        0.0.0.0:*
+
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-client dhclient -1 -v -cf /tmp/cnnp-2e217cc3waybuyy4/dhclient.conf -lf /tmp/cnnp-2e217cc3waybuyy4/client.leases -pf /tmp/cnnp-2e217cc3waybuyy4/client.pid -sf /tmp/cnnp-2e217cc3waybuyy4/hook veth-client
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/veth-client/42:d0:a6:1c:e1:e3
+Sending on   LPF/veth-client/42:d0:a6:1c:e1:e3
+Sending on   Socket/fallback
+DHCPDISCOVER on veth-client to 255.255.255.255 port 67 interval 7
+DHCPOFFER of 192.168.10.100 from 192.168.10.1
+DHCPREQUEST for 192.168.10.100 on veth-client to 255.255.255.255 port 67
+DHCPACK of 192.168.10.100 from 192.168.10.1
+bound to 192.168.10.100 -- renewal in 294 seconds.
+
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-client ip -4 addr show dev veth-client
+2: veth-client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns cnnp-2e217cc3-server
+    inet 192.168.10.100/24 scope global veth-client
+       valid_lft forever preferred_lft forever
+
+$ ip netns exec cnnp-2e217cc3-client ip route
+default via 192.168.10.1 dev veth-client 
+192.168.10.0/24 dev veth-client proto kernel scope link src 192.168.10.100 
+
+STAGE COMPLETED
+
+DHCP
+$ ip netns exec cnnp-2e217cc3-client ping -c 4 192.168.10.1
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.044 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.061 ms
+64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=0.076 ms
+64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=0.054 ms
+
+--- 192.168.10.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3062ms
+rtt min/avg/max/mdev = 0.044/0.058/0.076/0.011 ms
+
+STAGE COMPLETED
+
+$ ip netns pids cnnp-2e217cc3-server
+
+$ ip netns del cnnp-2e217cc3-server
+
+$ ip netns pids cnnp-2e217cc3-client
+82935
+
+$ ip netns del cnnp-2e217cc3-client
+
