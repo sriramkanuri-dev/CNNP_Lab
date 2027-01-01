@@ -1,0 +1,3 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_18/25220040072_18.py', '2']
+25220040072_18 | Stage 02
+[('PC1', 'PC2', True), ('PC3', 'PC4', True), ('PC1', 'PC4', False)]

@@ -1,0 +1,3 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_18/25220040072_18.py', '6']
+25220040072_18 | Stage 06
+[('active', 'active', True, True), ('active', 'passive', True, True), ('passive', 'passive', True, False), ('active', 'passive', False, False)]

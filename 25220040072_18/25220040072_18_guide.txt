@@ -1,0 +1,137 @@
+                                 CNNP- Skill 18
+                                         Koushik
+
+VLAN, SPANNING TREE, LACP, AND PHYSICAL MEDIA – Configure a
+simulated switched LAN, test redundant paths and trace a silent VLAN fault.
+Python 3 simulation • Open the folder containing skill18.py to run each step.
+
+STAGE 1 — Assign access ports
+Place one host from each VLAN on each switch. Each access port carries untagged
+traffic for its assigned VLAN.
+python3 skill18.py Koushik 1
+
+
+
+
+STAGE 2 — Test the trunk
+Permit both VLANs across the logical S1–S2 trunk. Try two same-VLAN paths
+and one cross-VLAN path with no router.
+python3 skill18.py Koushik 2
+
+
+
+
+Observation — PC1 reaches PC2 across the trunk. PC4 is in another broadcast
+domain, so PC1 needs a Layer 3 gateway to reach it.
+
+
+
+
+Koushik / CNNP Skill 18                                                         1/5
+STAGE 3 — Elect the root bridge
+Model one spanning-tree instance with three distinct bridge priorities. Treat the
+bundled S1–S2 link as one logical edge. Each edge has a configured cost of 4.
+python3 skill18.py Koushik 3
+
+
+
+
+STAGE 4 — Identify the redundant port
+Select the least-cost path to the root. On the S2–S3 segment, break the equal-cost
+tie using the lower bridge priority.
+python3 skill18.py Koushik 4
+
+
+
+
+Observation — S3 discards traffic on its port toward S2. The other two links still
+connect every switch to S1.
+
+                    S1                                        S1
+
+
+        S2                     S3                 S2                       S3
+
+               Original tree                           After S1–S3 fails
+
+
+
+
+Koushik / CNNP Skill 18                                                             2/5
+STAGE 5 — Simulate a link failure
+Remove S1–S3, recompute the shortest root paths and inspect S3. This compares
+the stable states before and after convergence.
+python3 skill18.py Koushik 5
+
+
+
+
+STAGE 6 — Check LACP negotiation
+Compare active and passive settings on a pair of matching trunk ports. Then change
+the speed at one end. The model requires a matching speed and at least one active
+peer.
+python3 skill18.py Koushik 6
+
+
+
+
+Observation — With a matching partner, one active endpoint is enough to
+negotiate the bundle. Two passive endpoints never initiate negotiation.
+
+
+
+
+Koushik / CNNP Skill 18                                                       3/5
+STAGE 7 — Measure aggregate capacity
+Assign six flows to members by flow index modulo member count. Each member
+carries up to 1,000 Mbit/s. Repeat after one member fails.
+python3 skill18.py Koushik 7
+
+
+
+
+STAGE 8 — Check cable limits
+Compare the proposed run with two example cable budgets. Use 100 m for the
+copper channel and 550 m for the chosen 1 Gbit/s multimode optical link.
+python3 skill18.py Koushik 8
+
+
+
+
+Observation — The fibre option meets the assumed distance budget. A real
+installation also requires compatible optics, connectors and loss margins.
+
+Served traffic in Mbit/s
+Two members                                                                  1,160
+One member                                                                   1,000
+
+
+
+
+Koushik / CNNP Skill 18                                                       4/5
+STAGE 9 — Reproduce the silent fault
+Restore the original topology but remove the second VLAN from the logical trunk.
+Inspect both paths while the physical link remains up.
+python3 skill18.py Koushik 9
+
+
+
+
+STAGE 10 — Restore and verify the VLAN
+Add the missing VLAN back. Check that both same-VLAN paths work and that
+cross-VLAN traffic is still isolated.
+python3 skill18.py Koushik 10
+
+
+
+
+RESULT — Restoring VLAN 40 repaired the second path. S3 used S2 after the
+link failure. With two active members the bundle carried 1,160 Mbit/s, compared
+with 1,000 Mbit/s after a member failed.
+Cisco • EtherChannel configuration and LACP
+
+
+
+
+Koushik / CNNP Skill 18                                                       5/5
+

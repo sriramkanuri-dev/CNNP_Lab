@@ -1,0 +1,108 @@
+Koushik | Skill 18 # python3 skill18.py Koushik 1
+
+Skill 18 | Koushik | Step 01 | Offline Python lab
+PCl Sl access VLAN 30
+
+PC2 S2 access VLAN 30
+
+Pc3. Sl access VLAN 40
+
+Pc4 S2 access VLAN 40
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 2
+
+Skill 18 | Koushik | Step 02 | Offline Python lab
+Allowed IDs: [30, 40]
+
+PC1 -> PC2 delivered
+
+PC3 -> PC4 delivered
+
+PC1 -> PC4 separate VLANs
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 3
+
+Skill 18 | Koushik | Step 03 | Offline Python lab
+Sl: priority 4096 root path cost 0
+
+$2: priority 8192 root path cost 4
+
+$3: priority 12288 root path cost 4
+
+Root bridge: S1
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 4
+Skill 18 | Koushik | Step 04 | Offline Python lab
+S1 designated -> S2 root / forwarding
+
+S1 designated -> S3 root / forwarding
+
+S2 designated -> S3 alternate / discarding
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 5
+
+Skill 18 | Koushik | Step 05 | Offline Python lab
+S1 designated -> S2 root / forwarding
+
+S2 designated -> S3 root / forwarding
+
+$3 root cost: 4 -> 8
+
+S3 now reaches S1 via S2
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 6
+
+Skill 18 | Koushik | Step 06 | Offline Python lab
+active active 1000/1000 Mbps bundled
+
+active passive 1000/1000 Mbps bundled
+
+passive passive 1000/1000 Mbps excluded
+
+active passive 1000/ 100 Mbps_ excluded
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 7
+
+Skill 18 | Koushik | Step 07 | Offline Python lab
+Offered flows (Mbit/s): [350, 280, 170, 140, 120, 100]
+2 member(s): load [640, 520] served 1160 Mbit/s
+
+1 member(s): load [1160] served 1000 Mbit/s
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 8
+
+Skill 18 | Koushik | Step 08 | Offline Python lab
+Proposed distance: 125 m
+
+Copper margin -25 m_ too long
+
+Fibre margin +425 m within budget
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 9
+
+Skill 18 | Koushik | Step 09 | Offline Python lab
+Trunk UP Allowed IDs: [30]
+
+PC1 -> PC2: delivered
+
+PC3 -> PC4: filtered on trunk
+
+Koushik | Skill 18 # fj
+Koushik | Skill 18 # python3 skill18.py Koushik 10
+Skill 18 | Koushik | Step 10 | Offline Python lab
+Allowed IDs: [30, 40]
+
+PC1 -> PC2 delivered
+
+Pc3 -> PC4 delivered
+
+PC1 -> PC4 separate VLANs
+
+Koushik | Skill 18 # fj
