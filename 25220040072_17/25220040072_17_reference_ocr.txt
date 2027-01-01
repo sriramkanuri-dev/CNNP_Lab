@@ -1,0 +1,160 @@
+Python | Skill 17 # python3 --version
+
+Python 3.14.4
+
+Python | Skill 17 # python3 -m py compile skill17.py && echo "Syntax check passed
+Syntax check passed
+
+Python | Skill 17 # python3 -c "import skill17 as lab; print(lab. doc)"
+
+CNNP Skill 17. Offline simulation, standard Python 3 only.
+
+Python | Skill 17 # fj
+Python | Skill 17 # python3 skill17.py Koushik encode
+CNNP Skill 17 | Lab record: Koushik
+
+Input: K Data: 01001011 Generator: 1011
+
+Padded word -> 01001011000
+
+XOR at bit 2 -> 00010011000
+
+XOR at bit 4 -> 00000101000
+
+XOR at bit 6 -> 00000000100
+
+CRC: 100 Transmitted word: 01001011100
+
+Python | Skill 17 # fj
+Python | Skill 17 # python3 skill17.py Koushik flip
+CNNP Skill 17 | Lab record: Koushik
+
+Input: K Data: 01001011 Generator: 1011
+
+CRC: 100 Transmitted word: 01001011100
+
+Error mask: 00010000000 Received word: 01011011100
+Remainder: 001
+
+Error detected
+
+Python | Skill 17 # fj
+Python | Skill 17 # python3 skill17.py Koushik burst
+CNNP Skill 17 | Lab record: Koushik
+
+Input: K Data: 01001011 Generator: 1011
+
+CRC: 100 Transmitted word: 01001011100
+
+Error mask: 00001110000 Received word: 01000101100
+Remainder: 100
+
+Error detected
+
+Python | Skill 17 # fj
+Python | Skill 17 # python3 skill17.py Koushik test
+CNNP Skill 17 | Lab record: Koushik
+
+Input: K Data: 01001011 Generator: 1011
+
+CRC: 100 Transmitted word: 01001011100
+
+Single-bit errors detected: 11 of 11
+
+Python | Skill 17 # fj
+Python | Skill 17 # python3 skill17.py Koushik multiple
+CNNP Skill 17 | Lab record: Koushik
+
+Input: K Data: 01001011 Generator: 1011
+
+CRC: 100 Transmitted word: 01001011100
+
+Error mask: 00001011000 Received word: 01000000100
+Remainder: 000
+
+No error detected
+
+Python | Skill 17 # fj
+Python | Skill 17 # python3 skill17.py Koushik line
+
+CNNP Skill 17 | Lab record: Koushik
+
+Active links: AB BC CD
+
+Round Arrivals Link sends Host copies Total sends
+1 1 1 10) 1
+2 1 1 1 2
+3 1 1 1 3
+4 1 10) 1 3
+
+Copies at hosts: A=0 B=1 C=1 D=1
+
+No copies in flight
+
+Python | Skill 17 # Jj
+Python | Skill 17 # python3 skill17.py Koushik ring
+
+CNNP Skill 17 | Lab record: Koushik
+
+Active links: AB BC CD DA
+
+Round Arrivals Link sends Host copies Total sends
+1 1 2 10) 2
+2 2 2 2 4
+3 2 2 2 6
+4 2 2 2 8
+5 2 2 2 10
+6 2 2 2 12
+7 2 2 2 14
+8 2 2 2 16
+
+Copies at hosts: A=2 B=4 C=4 D=4
+
+Still circulating at cutoff
+
+Python | Skill 17 # Jj
+Python | Skill 17 # python3 skill17.py Koushik mesh
+
+CNNP Skill 17 | Lab record: Koushik
+
+Active links: AB BC CD DA AC
+
+Round Arrivals Link sends Host copies Total sends
+1 1 3 10) 3
+2 3 4 3 7
+3 4 6 4 13
+4 6 10 6 23
+5 10 14 10 37
+6 14 22 14 59
+7 22 34 22 93
+8 34 50 34 143
+
+Copies at hosts: A=28 B=23 C=19 D=23
+
+Still circulating at cutoff
+
+Python | Skill 17 # Jj
+Python | Skill 17 # python3 skill17.py Koushik tree
+
+CNNP Skill 17 | Lab record: Koushik
+
+Active links: AB AC DA
+
+Round Arrivals Link sends Host copies Total sends
+1 1 3 10) 3
+2 3 10) 3 3
+
+Copies at hosts: A=0 B=1 C=1 D=1
+
+No copies in flight
+
+Python | Skill 17 # Jj
+Python | Skill 17 # python3 skill17.py Koushik compare
+CNNP Skill 17 | Lab record: Koushik
+
+Topology Link sends Host copies Still in flight
+line 3 3 0
+ring 16 14 2
+mesh 143 93 50
+tree 3 3 0
+Python | Skill 17 # fj

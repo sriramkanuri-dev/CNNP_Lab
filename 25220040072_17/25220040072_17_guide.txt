@@ -1,0 +1,169 @@
+                             CNNP- Skill 17
+                                    Koushik
+
+CRC AND BROADCAST-STORM ANALYSIS – Use Python to detect bit
+errors and simulate a Layer 2 broadcast storm.
+
+STAGE 1 — Check the Python program
+Open a terminal in the folder containing skill17.py. Check the Python version and
+compile the script. No additional libraries are required.
+python3 --version
+python3 -m py_compile skill17.py && echo "Syntax check passed"
+python3 -c "import skill17 as lab; print(lab.__doc__)"
+
+
+
+
+STAGE 2 — Generate the CRC
+Take the eight-bit ASCII value of K (01001011). The generator 1011 represents x³
++ x + 1. Append three zeros, then divide using XOR.
+python3 skill17.py Koushik encode
+
+
+
+
+Observation — The remainder is 100. Appending it to the original eight bits gives
+the 11-bit codeword 01001011100. The last three bits carry the check value.
+
+
+Koushik / CNNP Skill 17                                                        1/6
+STAGE 3 — Check the unmodified codeword
+Divide 01001011100 by the same generator at the receiver. Use an all-zero error
+mask so that the transmitted and received words match.
+python3 skill17.py Koushik clean
+
+
+
+
+STAGE 4 — Change one bit
+Count from the left and invert bit 4. Keep the transmitted CRC unchanged.
+Compare the new remainder with the one from the clean transmission.
+python3 skill17.py Koushik flip
+
+
+
+
+                                      Data bits                     CRC
+Sent                      0   1   0    0    1     0   1   1     1    0      0
+Error mask                0   0   0    1    0     0   0   0     0    0      0
+Received                  0   1   0    1    1     0   1   1     1    0      0
+
+Observation — The clean word returned 000. Flipping bit 4 changed the
+remainder to 001, so the receiver detected an error. The remainder alone does not
+tell the receiver which bit to change.
+
+
+
+
+Koushik / CNNP Skill 17                                                         2/6
+STAGE 5 — Introduce a three-bit burst
+Flip bits 5, 6 and 7 together. The mask 00001110000 changes three consecutive bits
+and leaves the check bits intact.
+python3 skill17.py Koushik burst
+
+
+
+
+STAGE 6 — Test every single-bit position
+Start with a fresh copy of the transmitted word for each trial. Flip exactly one bit,
+including each of the three check bits, and count nonzero remainders.
+python3 skill17.py Koushik test
+
+
+
+
+Observation — The three-bit burst produced 100. All 11 single-bit changes were
+detected. The next test checks a different pattern that can pass this CRC.
+
+
+Why the burst is detected
+The first and last changed bits are three positions apart when counted inclusively.
+After removing the trailing zeros, the error pattern is 111. Its degree is two, so the
+degree-three generator 1011 cannot divide it exactly.
+This example uses a three-bit CRC to make the division easy to follow. Ethernet
+frames use a 32-bit CRC.
+
+
+
+
+Koushik / CNNP Skill 17                                                             3/6
+STAGE 7 — Test an undetected error
+Use mask 00001011000. This is the generator 1011 shifted left by three places.
+Check whether the received word changes even though its remainder is zero.
+python3 skill17.py Koushik multiple
+
+
+
+
+Observation — The changed word passes the check because the error pattern is a
+multiple of the generator. A zero remainder means no error was detected.
+
+STAGE 8 — Forward a broadcast along a line
+Model one host per switch. Host A sends one broadcast. Each switch forwards a
+copy on every active port except the incoming port. Each link traversal takes one
+round.
+python3 skill17.py Koushik line
+
+
+
+
+Count only transmissions between switches in the “Link sends” column. Hosts B, C
+and D receive one copy each. No copies remain after round 4.
+
+
+
+
+Koushik / CNNP Skill 17                                                          4/6
+STAGE 9 — Close the loop
+Add link DA. Follow the two copies around the ring for eight rounds. The
+simulation stops counting even if copies remain in flight.
+python3 skill17.py Koushik ring
+
+
+
+
+STAGE 10 — Add a second path
+Add diagonal AC. Switches A and C can now forward each incoming copy to two
+other switches. Compare the last column with the ring.
+python3 skill17.py Koushik mesh
+
+
+
+
+Observation — The ring carried two copies per round. With the diagonal, the
+number sent in one round grew from 3 to 50.
+
+
+Koushik / CNNP Skill 17                                                       5/6
+STAGE 11 — Remove redundant forwarding paths
+Model the forwarding state of a spanning tree rooted at A. Block BC and CD while
+retaining AB, AC and AD. The model sets this state directly.
+python3 skill17.py Koushik tree
+
+
+
+
+   A             B        A          B        A           B         A            B
+
+
+   D             C        D          C        D           C         D            C
+
+         Line                 Ring                Mesh        Tree • dashed links blocked
+
+STAGE 12 — Compare the four topologies
+Use the same starting broadcast and an eight-round limit. Count all copies delivered
+to hosts, including duplicates and copies that return to the sender.
+python3 skill17.py Koushik compare
+
+
+
+
+RESULT — The CRC detected all 11 single-bit errors and the three-bit burst. The
+mesh produced 143 link transmissions in eight rounds, with 50 copies still in
+flight. The spanning tree delivered one copy to each of the three other hosts in just
+three transmissions.
+
+
+
+Koushik / CNNP Skill 17                                                              6/6
+
