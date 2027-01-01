@@ -1,0 +1,73 @@
+                                 CNNP- Skill 3
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+QUEUEING CURVE, LITTLE’S LAW, AND BUFFER ANALYSIS – Identify the
+queueing threshold (knee), examine buffer behavior, and experimentally validate
+Little’s Law.
+
+STAGE 1 - Set the service rate
+
+Use a single FIFO server with 1 ms service time and capacity for 16 packets including the
+packet in service. Generate 10,000 exponential interarrival times per load with seed 22.
+
+STAGE 2 - Perform the experiment
+
+Remove completed jobs at each arrival. Reject arrivals when full. For admitted packets
+record departure minus arrival. Divide total residence time by elapsed time to obtain
+time-average occupancy.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 3
+ Discrete event simulation, 1 ms service time, 16 slots including service
+
+
+
+
+The program writes 03.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                 Skill 03   /   1 of 2
+                                  CNNP- Skill 3
+       Koushik    /   Computer Networks and Network Programming      /     25CS2208E
+
+
+STAGE 4 - Observations
+
+Discrete event simulation, 1 ms service time, 16 slots including service
+
+ offered_pct drop_count mean_ms mean_in_system lambda_times_W
+ 50.0 0 1.496 0.7378 0.7378
+ 80.0 0 2.933 2.3141 2.3141
+ 95.0 98 6.017 5.5815 5.5815
+ 100 243 7.773 7.477 7.477
+ 120.0 1556 12.961 12.9369 12.9369
+ Occupancy area equals summed residence times. Delay rises near saturation and
+ finite capacity forces drops.
+
+
+
+
+Result
+
+Delay more than doubled between 80% and 95% load. The first sampled losses appeared
+at 95%. The two occupancy columns agree by construction because both use the same
+residence times.
+
+STAGE 5 - Pending lab verification
+
+Measure queue depth independently over time. Use admitted packets per second for
+lambda and mean residence time in seconds for W. Compare measured L with lambda x
+W, including the final drain interval.
+
+
+
+
+Koushik                                                                    Skill 03   /   2 of 2
+

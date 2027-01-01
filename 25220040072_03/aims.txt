@@ -1,0 +1,8 @@
+                                 CNNP- Skill 3
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+QUEUEING CURVE, LITTLE’S LAW, AND BUFFER ANALYSIS – Identify the
+queueing threshold (knee), examine buffer behavior, and experimentally validate
+Little’s Law.
+
