@@ -1,0 +1,7 @@
+capture=veth-h1.pcap
+filter=tcp.dstport == 1234 && tcp.len > 0
+matching_packets=1
+first_frame=4
+ ** (wireshark:81021) 13:13:47.128699 [GUI WARNING] -- SoftwareUpdate: PackageKit: The name is not activatable
+Focused window {"id": 51, "title": "veth-h1.pcap", "app_id": "org.wireshark.Wireshark", "pid": 81021, "workspace_id": 7, "is_focused": true, "is_floating": false, "is_urgent": false, "layout": {"pos_in_scrolling_layout": [2, 1], "tile_size": [1334.0, 694.0], "window_size": [1334, 694], "tile_pos_in_workspace_view": [16.0, 58.0], "window_offset_in_tile": [0.0, 0.0]}, "focus_timestamp": {"secs": 10272, "nanos": 333453439}}
+Captured actual compositor screenshot: /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_02/screenshots/sender_tcp_wireshark.png

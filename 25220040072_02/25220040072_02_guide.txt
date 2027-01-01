@@ -1,0 +1,66 @@
+                                 CNNP- Skill 2
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+THREE-POINT CAPTURE – Analyze packet captures from three points in a
+network path to understand packet flow and identify performance differences.
+
+STAGE 1 - Trace a message
+
+Bind two TCP listeners to loopback. Send Hello from host1! three times through a relay to
+a receiver. Use the same monotonic clock for all timestamps.
+
+STAGE 2 - Perform the experiment
+
+Record the relay arrival time, wait 20 ms and forward each message. Check the received
+bytes before sending again. Subtract successive timestamps to locate the delay.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 2
+ Live TCP relay with 20 ms injected delay on localhost
+
+
+
+
+The program writes 02.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                 Skill 02   /   1 of 2
+                                  CNNP- Skill 2
+       Koushik    /   Computer Networks and Network Programming      /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Live TCP relay with 20 ms injected delay on localhost
+
+ seq     sender-relay ms relay-rx ms total ms
+ 0       0.091        20.738        20.829
+ 1       0.097        20.557        20.654
+ 2       0.136        20.472        20.608
+
+
+
+
+Result
+
+All three transfers took over 20 ms. Most elapsed time occurred after relay arrival. An
+application relay terminates TCP, so it cannot demonstrate IP TTL changes.
+
+STAGE 5 - Pending lab verification
+
+Use host1 10.0.1.1/30, router 10.0.1.2/30 and 10.0.2.1/30, and host2 10.0.2.2/30. Capture
+on veth-h1, veth-r1 and veth-h2. Match TCP sequence numbers on port 1234. Compare
+TTL and timestamps on a common clock. A routed hop should reduce TTL by one.
+
+
+
+
+Koushik                                                                  Skill 02   /   2 of 2
+

@@ -1,0 +1,56 @@
+Pending Linux lab verification
+$ ip netns add cnnp-51bec989-h1
+
+$ ip netns exec cnnp-51bec989-h1 ip link set lo up
+
+$ ip netns add cnnp-51bec989-r
+
+$ ip netns exec cnnp-51bec989-r ip link set lo up
+
+$ ip netns add cnnp-51bec989-h2
+
+$ ip netns exec cnnp-51bec989-h2 ip link set lo up
+
+$ ip link add veth-h1 netns cnnp-51bec989-h1 type veth peer name veth-r1 netns cnnp-51bec989-r
+
+$ ip netns exec cnnp-51bec989-h1 ip addr add 10.0.1.1/30 dev veth-h1
+
+$ ip netns exec cnnp-51bec989-h1 ip link set veth-h1 up
+
+$ ip netns exec cnnp-51bec989-r ip addr add 10.0.1.2/30 dev veth-r1
+
+$ ip netns exec cnnp-51bec989-r ip link set veth-r1 up
+
+$ ip link add veth-r2 netns cnnp-51bec989-r type veth peer name veth-h2 netns cnnp-51bec989-h2
+
+$ ip netns exec cnnp-51bec989-r ip addr add 10.0.2.1/30 dev veth-r2
+
+$ ip netns exec cnnp-51bec989-r ip link set veth-r2 up
+
+$ ip netns exec cnnp-51bec989-h2 ip addr add 10.0.2.2/30 dev veth-h2
+
+$ ip netns exec cnnp-51bec989-h2 ip link set veth-h2 up
+
+$ ip netns exec cnnp-51bec989-r sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+
+$ ip netns exec cnnp-51bec989-h1 ip route add 10.0.2.0/30 via 10.0.1.2
+
+$ ip netns exec cnnp-51bec989-h2 ip route add 10.0.1.0/30 via 10.0.2.1
+
+$ ip netns exec cnnp-51bec989-h1 python3 -c import socket; s=socket.create_connection(("10.0.2.2",1234),5); s.sendall(b"Hello from host1!"); assert s.recv(4096)==b"Hello from host1!"; s.close()
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_02/logs/veth-h1.pcap -Y tcp.dstport==1234 && tcp.len>0 -T fields -e tcp.seq_raw -e ip.ttl -e frame.time_epoch
+Running as user "root" and group "root". This could be dangerous.
+2497328979	64	1798809221.779573000
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_02/logs/veth-r1.pcap -Y tcp.dstport==1234 && tcp.len>0 -T fields -e tcp.seq_raw -e ip.ttl -e frame.time_epoch
+Running as user "root" and group "root". This could be dangerous.
+2497328979	64	1798809221.779582000
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_02/logs/veth-h2.pcap -Y tcp.dstport==1234 && tcp.len>0 -T fields -e tcp.seq_raw -e ip.ttl -e frame.time_epoch
+Running as user "root" and group "root". This could be dangerous.
+2497328979	63	1798809221.779588000
+
+TCP sequence 2497328979 TTL and timestamp [(64, '1798809221.779573000'), (64, '1798809221.779582000'), (63, '1798809221.779588000')]
+STAGE COMPLETED
