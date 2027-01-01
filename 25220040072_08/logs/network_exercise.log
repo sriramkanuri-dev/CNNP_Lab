@@ -1,0 +1,42 @@
+Command: ['sudo', '--', '/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/live.py', '8', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_08/logs']
+Pending Linux lab verification
+Reconstructed Linux alternative to missing guide companion files.
+$ ip netns add cnnp-5a396f40-io
+
+$ ip netns exec cnnp-5a396f40-io ip link set lo up
+
+$ ip netns exec cnnp-5a396f40-io python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/io_reconstruction.py 8
+LT first 4 second readiness True drained to EAGAIN 6
+ET first 4 second readiness False drained to EAGAIN 6
+tick 0 application queued 4 paused False
+tick 1 application queued 8 paused True
+tick 2 application queued 6 paused True
+tick 3 application queued 4 paused True
+tick 4 application queued 2 paused False
+tick 5 application queued 6 paused False
+tick 6 application queued 10 paused True
+tick 7 application queued 8 paused True
+tick 8 application queued 6 paused True
+tick 9 application queued 4 paused True
+tick 10 application queued 2 paused False
+tick 11 application queued 6 paused False
+tick 12 application queued 10 paused True
+tick 13 application queued 8 paused True
+tick 14 application queued 6 paused True
+tick 15 application queued 4 paused True
+tick 16 application queued 2 paused False
+tick 17 application queued 6 paused False
+tick 18 application queued 10 paused True
+tick 19 application queued 8 paused True
+tick 20 application queued 6 paused True
+tick 21 application queued 4 paused True
+tick 22 application queued 2 paused False
+tick 23 application queued 0 paused False
+Maximum application output queue before drain: 12 bytes; pause events: 4 ; all bytes verified
+
+STAGE COMPLETED
+
+$ ip netns pids cnnp-5a396f40-io
+
+$ ip netns del cnnp-5a396f40-io
+

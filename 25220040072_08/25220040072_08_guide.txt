@@ -1,0 +1,75 @@
+                                  CNNP- Skill 8
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+LEVEL-TRIGGERED AND EDGE-TRIGGERED I/O, AND BACKPRESSURE
+–Examine level-triggered and edge-triggered event handling, implement
+backpressure management, and diagnose a fault that may remain undetected during
+basic testing.
+
+STAGE 1 - Compare readiness events
+
+Start with ten unread bytes and a four-byte read limit. Model repeated level notifications,
+a single incorrect edge read and an edge handler that drains the socket.
+
+STAGE 2 - Perform the experiment
+
+For backpressure, admit six bytes per active tick and drain two. Pause reads at eight
+queued bytes. Resume when the queue falls to two.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 8
+ Simulated readiness, 10 bytes available, 4 byte reads
+
+
+
+
+The program writes 08.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                   Skill 08   /   1 of 2
+                                  CNNP- Skill 8
+       Koushik    /   Computer Networks and Network Programming      /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Simulated readiness, 10 bytes available, 4 byte reads
+
+ LT reads 3 stranded bytes 0
+ ET faulty reads 1 stranded bytes 6
+ ET drain reads 3 stranded bytes 0
+ 0 queue 4 pause reads False
+ 1 queue 8 pause reads True
+ 2 queue 6 pause reads True
+ 3 queue 4 pause reads True
+ 4 queue 2 pause reads False
+ 5 queue 6 pause reads False
+ 6 queue 10 pause reads True
+ 7 queue 8 pause reads True
+
+
+
+
+Result
+
+The faulty edge handler stranded six bytes. A single short message of four bytes or less
+would hide this failure. The high and low thresholds prevent constant switching.
+
+STAGE 5 - Pending lab verification
+
+Run the supplied lt_et_lab.zip on Linux. Compare repeated reads with an EPOLLET
+nonblocking loop that reads to EAGAIN. Use a slow receiver and record the maximum
+queued bytes.
+
+
+
+
+Koushik                                                                  Skill 08   /   2 of 2
+

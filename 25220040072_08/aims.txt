@@ -1,0 +1,9 @@
+                                  CNNP- Skill 8
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+LEVEL-TRIGGERED AND EDGE-TRIGGERED I/O, AND BACKPRESSURE
+–Examine level-triggered and edge-triggered event handling, implement
+backpressure management, and diagnose a fault that may remain undetected during
+basic testing.
+
