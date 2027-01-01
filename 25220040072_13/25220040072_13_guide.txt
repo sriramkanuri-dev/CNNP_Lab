@@ -1,0 +1,130 @@
+                                CNNP- Skill 13
+                                         Koushik
+
+PREFIX EXPLORER, ADDRESS PLANNING, AND ROUTE
+SUMMARIZATION – Divide a /23 address block among five departments and
+two links. Check capacity and find an exact summary route.
+Python 3 • Address calculations • Run skill13.py with a stage number.
+
+STAGE 1 — Inspect the parent prefix
+Start with 10.13.0.0/23. Read the mask, address count and final address. The
+allocation must stay within this block.
+python3 skill13.py 1
+
+
+
+
+STAGE 2 — Compare prefix lengths
+List prefixes from /24 to /30. Reserve the first and last addresses of each subnet for
+its network and broadcast addresses.
+python3 skill13.py 2
+
+
+
+
+Observation — Adding a prefix bit halves the address count. A /30 has four
+addresses, of which two can be assigned to the ends of a point-to-point link.
+
+
+Koushik / CNNP Skill 13                                                            1/5
+STAGE 3 — Size each department
+For each requirement H, choose the smallest power of two that can hold H + 2
+addresses. Subtract the host-bit count from 32 to find the prefix.
+python3 skill13.py 3
+
+
+
+
+STAGE 4 — Allocate largest blocks first
+Use variable-length subnet masks. Start at the parent network address and advance
+by the full size of each allocated block.
+python3 skill13.py 4
+
+
+
+
+Observation — Engineering takes 128 addresses. The next allocation starts at
+10.13.0.128, a valid /26 boundary. Both point-to-point links fit at the end of the
+first /24.
+
+
+
+
+Koushik / CNNP Skill 13                                                              2/5
+STAGE 5 — Record usable ranges
+Exclude the network and broadcast addresses. The first usable address can be
+assigned to the local gateway where needed.
+python3 skill13.py 5
+
+
+
+
+STAGE 6 — Look up example destinations
+Check destinations near the large subnet boundaries, inside the last two links and in
+the reserved half of the parent block.
+python3 skill13.py 6
+
+
+
+
+Observation — 10.13.0.254 belongs to Link 2. The address 10.13.1.7 is inside the
+parent block but has no allocation.
+
+
+
+
+Koushik / CNNP Skill 13                                                          3/5
+STAGE 7 — Test for overlapping subnets
+Check every pair of allocations for overlap. Confirm that each subnet meets its
+requirement. Try an additional /26 inside Engineering to test the conflict detector.
+python3 skill13.py 7
+
+
+
+
+STAGE 8 — Account for unused addresses
+Separate unassigned host slots inside active networks from the completely unused
+block. Count two reserved addresses for each subnet.
+python3 skill13.py 8
+
+
+
+
+Observation — The allocated /24 contains 211 requested host slots, 31 spare host
+slots and 14 network or broadcast addresses. Their sum is 256.
+
+Addresses in the allocated /24
+Requested                                                                         211
+Spare                                                                              31
+Reserved                                                                           14
+
+
+
+
+Koushik / CNNP Skill 13                                                           4/5
+STAGE 9 — Collapse adjacent prefixes
+Merge contiguous sibling prefixes only when the combined range is aligned. Check
+the two /30 links first, then summarize all seven networks.
+python3 skill13.py 9
+
+
+
+
+STAGE 10 — Reject an overbroad summary
+Count how many addresses each proposed summary covers outside the allocations.
+Assume all seven networks have the same next hop.
+python3 skill13.py 10
+
+
+
+
+RESULT — The seven subnets fit exactly inside 10.13.0.0/24 without overlap.
+One /24 route covers them, leaving 10.13.1.0/24 for future use. Advertising the full
+/23 would include 256 unallocated addresses.
+IETF RFC 4632 • Classless Inter-domain Routing and aggregation
+
+
+
+
+Koushik / CNNP Skill 13                                                         5/5
+

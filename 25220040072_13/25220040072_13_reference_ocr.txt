@@ -1,0 +1,111 @@
+Koushik | Skill 13 # python3 skill13.py 1
+Koushik | Skill 13 | Stage 01 | IPv4 address plan
+Parent network: 10.13.0.0/23
+
+Network mask: 255.255.254.0
+
+Total addresses: 512
+
+Last address: 10.13.1.255
+
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 2
+
+Koushik | Skill 13 | Stage 02 | IPv4 address plan
+724 = 255.255.255.0 addresses 256 usable 254
+725 255.255.255.128 addresses 128 usable 126
+726 = 255.255.255.192 addresses 64 usable 62
+727 255.255.255.224 addresses 32 usable 30
+728 = 255.255.255.240 addresses 16 usable 14
+729° 255.255.255.248 addresses 8 usable 6
+730 = 255.255.255.252 addresses 4 usable 2
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 3
+Koushik | Skill 13 | Stage 03 | IPv4 address plan
+Department Need Prefix Usable Spare
+Engineering 110/25 126 16
+Lab 55/26 62 7
+Admin 24 = /27 30 6
+Library 12/28 14 2
+Operations 6 /29 6 0
+Link 1 2 = /30 2 10)
+Link 2 2. /30 2 10)
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 4
+
+Koushik | Skill 13 | Stage 04 | IPv4 address plan
+Engineering 10.13.0.0/25 broadcast 10.13.0.127
+Lab 10.13.0.128/26 broadcast 10.13.0.191
+Admin 10.13.0.192/27 broadcast 10.13.0.223
+Library 10.13.0.224/28 broadcast 10.13.0.239
+Operations 10.13.0.240/29 broadcast 10.13.0.247
+Link 1 10.13.0.248/30 broadcast 10.13.0.251
+Link 2 10.13.0.252/30 broadcast 10.13.0.255
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 5
+
+Koushik | Skill 13 | Stage 05 | IPv4 address plan
+Engineering 10.13.0.1 through 10.13.0.126
+Lab 10.13.0.129 through 10.13.0.190
+Admin 10.13.0.193 through 10.13.0.222
+Library 10.13.0.225 through 10.13.0.238
+Operations 10.13.0.241 through 10.13.0.246
+Link 1 10.13.0.249 through 10.13.0.250
+Link 2 10.13.0.253 through 10.13.0.254
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 6
+
+Koushik | Skill 13 | Stage 06 | IPv4 address plan
+Pair Example host Matching allocation
+Lookup 10.13.0.126 Engineering
+
+Lookup 10.13.0.130 Lab
+
+Lookup 10.13.0.242 Operations
+
+Lookup 10.13.0.254 Link 2
+
+Lookup 10.13.1.7 unallocated
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 7
+
+Koushik | Skill 13 | Stage 07 | IPv4 address plan
+All inside parent: PASS
+
+21 pairwise overlap checks: PASS
+
+Capacity checks: 7 passed
+
+Conflicting trial 10.13.0.64/26 overlaps 10.13.0.0/25
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 8
+Koushik | Skill 13 | Stage 08 | IPv4 address plan
+Allocated addresses: 256
+
+Requested host slots: 211
+
+Reserved network/broadcast slots: 14
+
+Spare usable slots: 31
+
+Unallocated block: 10.13.1.0/24
+
+Parent allocated: 50.0%
+
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 9
+Koushik | Skill 13 | Stage 09 | IPv4 address plan
+Link subnets together: 10.13.0.248/29
+
+All seven subnets: 10.13.0.0/24
+
+Route count: 7 -> 1
+
+Koushik | Skill 13 # ff
+Koushik | Skill 13 # python3 skill13.py 10
+
+Koushik | Skill 13 | Stage 10 | IPv4 address plan
+10.13.0.0/24 extra addresses advertised: 0
+10.13.0.0/23 extra addresses advertised: 256
+Use the /24 when all seven routes share one next hop.
+Koushik | Skill 13 # ff

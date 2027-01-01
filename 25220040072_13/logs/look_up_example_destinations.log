@@ -1,0 +1,3 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_13/25220040072_13.py', '6']
+25220040072_13 | Stage 06
+[('10.13.0.126', 'Engineering'), ('10.13.0.130', 'Lab'), ('10.13.0.242', 'Operations'), ('10.13.0.254', 'Link 2'), ('10.13.1.7', 'unallocated')]
