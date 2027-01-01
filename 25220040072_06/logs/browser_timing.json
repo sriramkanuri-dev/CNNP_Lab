@@ -1,0 +1,29 @@
+{
+  "cold": {
+    "type": "navigation",
+    "name": "https://lab.test:8443/",
+    "protocol": "http/1.1",
+    "dns_ms": 0,
+    "tcp_ms": 0,
+    "tls_ms": 5.100000001490116,
+    "ttfb_ms": 2.299999998882413,
+    "transfer_ms": 2.099999999627471,
+    "bytes": 1814,
+    "duration_ms": 0,
+    "secure_start": 7.299999998882413
+  },
+  "warm": {
+    "type": "resource",
+    "name": "https://lab.test:8443/",
+    "protocol": "http/1.1",
+    "dns_ms": 0,
+    "tcp_ms": 0,
+    "tls_ms": 0,
+    "ttfb_ms": 1,
+    "transfer_ms": 1.699999999254942,
+    "bytes": 1814,
+    "duration_ms": 4.099999999627471,
+    "secure_start": 44.59999999962747
+  },
+  "server_observed_connection_reuse": true
+}

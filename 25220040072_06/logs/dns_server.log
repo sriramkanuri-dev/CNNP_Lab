@@ -1,0 +1,35 @@
+Jan  1 13:30:14 dnsmasq[81436]: started, version 2.93 cachesize 150
+Jan  1 13:30:14 dnsmasq[81436]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Jan  1 13:30:14 dnsmasq[81436]: warning: no upstream servers configured
+Jan  1 13:30:14 dnsmasq[81436]: cleared cache
+Jan  1 13:30:15 dnsmasq[81436]: query[A] clients2.google.com from 10.12.0.1
+Jan  1 13:30:15 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:15 dnsmasq[81436]: query[A] redirector.gvt1.com from 10.12.0.1
+Jan  1 13:30:15 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:15 dnsmasq[81436]: query[A] redirector.gvt1.com from 10.12.0.1
+Jan  1 13:30:15 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:15 dnsmasq[81436]: query[A] update.googleapis.com from 10.12.0.1
+Jan  1 13:30:15 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:15 dnsmasq[81436]: query[A] update.googleapis.com from 10.12.0.1
+Jan  1 13:30:15 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:15 dnsmasq[81436]: query[A] update.googleapis.com from 10.12.0.1
+Jan  1 13:30:15 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] accounts.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] www.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] www.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] accounts.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] www.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] www.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] lab.test from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config lab.test is 10.12.0.2
+Jan  1 13:30:16 dnsmasq[81436]: query[A] www.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: query[A] www.google.com from 10.12.0.1
+Jan  1 13:30:16 dnsmasq[81436]: config error is REFUSED (EDE: not ready)
+Jan  1 13:30:16 dnsmasq[81436]: exiting on receipt of SIGTERM

@@ -1,0 +1,130 @@
+Command: ['sudo', '--', '/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/live.py', '6', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_06/logs']
+Pending Linux lab verification
+$ ip netns add cnnp-1d77ae05-a
+
+$ ip netns exec cnnp-1d77ae05-a ip link set lo up
+
+$ ip netns add cnnp-1d77ae05-b
+
+$ ip netns exec cnnp-1d77ae05-b ip link set lo up
+
+$ ip link add veth-a netns cnnp-1d77ae05-a type veth peer name veth-b netns cnnp-1d77ae05-b
+
+$ ip netns exec cnnp-1d77ae05-a ip addr add 10.12.0.1/24 dev veth-a
+
+$ ip netns exec cnnp-1d77ae05-a ip link set veth-a up
+
+$ ip netns exec cnnp-1d77ae05-b ip addr add 10.12.0.2/24 dev veth-b
+
+$ ip netns exec cnnp-1d77ae05-b ip link set veth-b up
+
+$ ip netns exec cnnp-1d77ae05-a cat /etc/resolv.conf
+nameserver 10.12.0.2
+options timeout:1 attempts:1
+
+$ ip netns exec cnnp-1d77ae05-a grep ^hosts: /etc/nsswitch.conf
+hosts: files dns
+
+$ openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=lab.test -addext subjectAltName=DNS:lab.test -keyout /tmp/cnnp-1d77ae05ho44lq85/browser.key -out /tmp/cnnp-1d77ae05ho44lq85/browser.crt
+...+.....+...+....+......+...+..............+.+..+...+....+.................+.........+......+.+++++++++++++++++++++++++++++++++++++++*.+..........+...+...+...+..+++++++++++++++++++++++++++++++++++++++*..+.........+..+.+.......................+..........+..+...+.+......+.................+..........+...............++++++
+.+++++++++++++++++++++++++++++++++++++++*..............+.+......+............+...............+............+......+...+.........+..+....+............+..+...+...+.+......+.....+....+++++++++++++++++++++++++++++++++++++++*.+......+.......+...+.....+.+.....+...+......+...................+.....+.......+.....+......+...+.......+...++++++
+-----
+
+$ ip netns exec cnnp-1d77ae05-a runuser -u sriramkanuri -- chromium --headless --disable-gpu --disable-background-networking --no-first-run --no-default-browser-check --no-proxy-server --disable-features=AsyncDns,DnsOverHttps --user-data-dir=/tmp/cnnp-browser-7h96drh8 --ignore-certificate-errors-spki-list=xNRtzPVfpXd2diSb1vhC1rciHjNu5VLf/7seEyUyGtE= --dump-dom --timeout=20000 https://lab.test:8443/
+[81440:81440:0101/133015.989426:ERROR:components/dbus/xdg/request.cc:234] Request ended (non-user cancelled).
+<!DOCTYPE html>
+<html><head><title>CNNP Browser Timing</title><link rel="icon" href="data:,"></head><body><h1>25220040072_06: Browser connection timing</h1><pre id="evidence">{
+  "cold": {
+    "type": "navigation",
+    "name": "https://lab.test:8443/",
+    "protocol": "http/1.1",
+    "dns_ms": 0,
+    "tcp_ms": 0,
+    "tls_ms": 5.100000001490116,
+    "ttfb_ms": 2.299999998882413,
+    "transfer_ms": 2.099999999627471,
+    "bytes": 1814,
+    "duration_ms": 0,
+    "secure_start": 7.299999998882413
+  },
+  "warm": {
+    "type": "resource",
+    "name": "https://lab.test:8443/",
+    "protocol": "http/1.1",
+    "dns_ms": 0,
+    "tcp_ms": 0,
+    "tls_ms": 0,
+    "ttfb_ms": 1,
+    "transfer_ms": 1.699999999254942,
+    "bytes": 1814,
+    "duration_ms": 4.099999999627471,
+    "secure_start": 44.59999999962747
+  }
+}</pre>
+<script>
+function summarize(p) {
+  return {type:p.entryType, name:p.name, protocol:p.nextHopProtocol,
+    dns_ms:p.domainLookupEnd-p.domainLookupStart,
+    tcp_ms:(p.secureConnectionStart||p.connectEnd)-p.connectStart,
+    tls_ms:p.secureConnectionStart?p.connectEnd-p.secureConnectionStart:0,
+    ttfb_ms:p.responseStart-p.requestStart,
+    transfer_ms:p.responseEnd-p.responseStart,
+    bytes:p.transferSize, duration_ms:p.duration,
+    secure_start:p.secureConnectionStart};
+}
+try {
+ const xhr=new XMLHttpRequest();
+ // Synchronous request in this isolated test, prior to page load completion;
+ // same URL and no-store headers require a second network request.
+ xhr.open("GET",location.href,false);
+ xhr.send();
+ if(xhr.status!==200) throw Error("Warm HTTP status "+xhr.status);
+ window.addEventListener("load",()=>{
+   const nav=performance.getEntriesByType("navigation")[0];
+   const warm=performance.getEntriesByType("resource").filter(x=>x.name===location.href && x.initiatorType==="xmlhttprequest").pop();
+   if(warm) document.getElementById("evidence").textContent=JSON.stringify({cold:summarize(nav),warm:summarize(warm)},null,2);
+   else document.getElementById("evidence").textContent="No resource timing entry";
+ });
+} catch(e) {document.getElementById("evidence").textContent=String(e);}
+</script></body></html>
+
+{
+  "cold": {
+    "type": "navigation",
+    "name": "https://lab.test:8443/",
+    "protocol": "http/1.1",
+    "dns_ms": 0,
+    "tcp_ms": 0,
+    "tls_ms": 5.100000001490116,
+    "ttfb_ms": 2.299999998882413,
+    "transfer_ms": 2.099999999627471,
+    "bytes": 1814,
+    "duration_ms": 0,
+    "secure_start": 7.299999998882413
+  },
+  "warm": {
+    "type": "resource",
+    "name": "https://lab.test:8443/",
+    "protocol": "http/1.1",
+    "dns_ms": 0,
+    "tcp_ms": 0,
+    "tls_ms": 0,
+    "ttfb_ms": 1,
+    "transfer_ms": 1.699999999254942,
+    "bytes": 1814,
+    "duration_ms": 4.099999999627471,
+    "secure_start": 44.59999999962747
+  },
+  "server_observed_connection_reuse": true
+}
+Validated two actual browser HTTPS requests and local DNS; certificate is pinned to the temporary lab key.
+STAGE COMPLETED
+
+$ ip netns pids cnnp-1d77ae05-b
+
+$ ip netns del cnnp-1d77ae05-b
+
+$ ip netns pids cnnp-1d77ae05-a
+
+$ ip netns del cnnp-1d77ae05-a
+

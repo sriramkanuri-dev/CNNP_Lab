@@ -1,0 +1,8 @@
+                                 CNNP- Skill 6
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+DNS RESOLUTION AND WEB PAGE LOAD ANALYSIS – Trace the DNS
+resolution process, examine caching behavior and TTL values, and analyze their
+impact on web page loading.
+

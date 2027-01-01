@@ -1,0 +1,68 @@
+                                 CNNP- Skill 6
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+DNS RESOLUTION AND WEB PAGE LOAD ANALYSIS – Trace the DNS
+resolution process, examine caching behavior and TTL values, and analyze their
+impact on web page loading.
+
+STAGE 1 - Resolve a local name
+
+Use a UDP responder for lab.test with an A record of 127.0.0.1 and TTL 60 seconds. Use
+a virtual clock for expiry and a real timer for request duration.
+
+STAGE 2 - Perform the experiment
+
+At each listed time check the cache. Query the responder only on a miss. Connect to the
+returned address, send HTTP GET and verify the response body is OK.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 6
+ Live localhost UDP DNS and HTTP, virtual cache clock
+
+
+
+
+The program writes 06.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                 Skill 06   /   1 of 2
+                                 CNNP- Skill 6
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Live localhost UDP DNS and HTTP, virtual cache clock
+
+ 0 s miss TTL 60 total ms 12.667
+ 10 s hit TTL 50 total ms 15.045
+ 59 s hit TTL 1 total ms 14.979
+ 60 s miss TTL 60 total ms 14.076
+ 90 s hit TTL 30 total ms 13.285
+
+
+
+
+Result
+
+The cached address remained valid at 59 s. At 60 s the client refreshed it. The measured
+times include TCP and HTTP work, so hits need not be faster in a small local test.
+
+STAGE 5 - Pending lab verification
+
+For a browser comparison record DNS, TCP, TLS and transfer time separately. Compare
+cold and warm requests to the same site. Check whether an existing connection bypasses
+DNS.
+
+
+
+
+Koushik                                                                 Skill 06   /   2 of 2
+

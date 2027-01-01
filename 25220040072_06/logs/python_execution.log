@@ -1,0 +1,3 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_06/25220040072_06.py', '6']
+[(0, True, 60, 1.4207439999154303), (10, False, 50, 0.7742859997961204), (59, False, 1, 0.6903930006956216), (60, True, 60, 0.8082320000539767), (90, False, 30, 0.6025120001140749)]
+validated: DNS TTL expiry
