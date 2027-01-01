@@ -1,0 +1,28 @@
+25220040072_01: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_02: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_03: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_04: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_05: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_06: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_07: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_08: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_09: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_10: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_11: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_12: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_13: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_14: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_15: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_16: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_17: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_18: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_19: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_20: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_21: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_22: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_23: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+25220040072_24: PDF byte-identical; Python syntax PASS; runtime status in runtime/PASS_FAIL.csv
+
+Niri clean-run revision: syntax checks pass; headless stop/retry test observed same Experiment 01 folder and no advance to 02. Delivery intentionally reset to NOT_RUN. No GUI or namespace evidence generated in this host.
+
+Submission folder revision: validated all guide heading slugs; headless retry gate exercised fixed experiment folders and no later execution; no fabricated evidence; delivered all NOT_RUN.

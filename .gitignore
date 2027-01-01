@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+reports/lock
+reports/checkpoints.tmp
+*.bak
+.DS_Store
