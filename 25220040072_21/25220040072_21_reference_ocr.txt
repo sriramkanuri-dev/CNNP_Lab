@@ -1,0 +1,100 @@
+Koushik | Skill 21 # python3 skill21.py Koushik 1
+
+Skill 21 | Koushik | Step 01 | Offline Python lab
+Gateway availability 99.950% down 262.8 min/year
+App availability 99.850% down 788.4 min/year
+Database availability 99.980% down 105.1 min/year
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 2
+
+Skill 21 | Koushik | Step 02 | Offline Python lab
+Availability 99.780115%
+
+Expected downtime 1155.7 minutes/year
+
+Allowed downtime 525.6 minutes/year
+
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 3
+
+Skill 21 | Koushik | Step 03 | Offline Python lab
+App pair 99.999775%
+
+New chain 99.929785%
+
+Downtime 369.05 min/year
+
+Saved 786.67 min/year
+
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 4
+Skill 21 | Koushik | Step 04 | Offline Python lab
+Independent pair chain 99.929785%
+
+With shared power 99 .829855%
+
+Extra outage 525.23 min/year
+
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 5
+
+Skill 21 | Koushik | Step 05 | Offline Python lab
+regions 3
+
+services 8
+
+status classes 5
+
+methods 4
+
+Active time series: 480
+
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 6
+
+Skill 21 | Koushik | Step 06 | Offline Python lab
+Possible user IDs: 2000
+
+Before: 480 series 2,764,800 samples/day
+
+After: 960,000 series 5,529,600,000 samples/day
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 7
+
+Skill 21 | Koushik | Step 07 | Offline Python lab
+Seed 105 flow count 10,000
+
+Total 76,502,582 bytes
+
+Large-flow share 65.75%
+
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 8
+Skill 21 | Koushik | Step 08 | Offline Python lab
+Rate Records Estimated bytes Error
+
+1% 97 70,253,600 8.17%
+
+5% 503 48,942,900 36.02%
+
+10% 979 67,069,550 12.33%
+
+25% 2533 73,816,148 3.51%
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 9
+Skill 21 | Koushik | Step 09 | Offline Python lab
+Rate Mean error P95 error
+1% 22.02% 48 .56%
+5% 9.06% 26.12%
+10% 7.75% 17.44%
+25% 3.96% 11.09%
+Koushik | Skill 21 # fj
+Koushik | Skill 21 # python3 skill21.py Koushik 10
+Skill 21 | Koushik | Step 10 | Offline Python lab
+Selected rate 5%
+
+Mean absolute error 9.06%
+
+Expected records 500 of 10000
+
+Koushik | Skill 21 # fj

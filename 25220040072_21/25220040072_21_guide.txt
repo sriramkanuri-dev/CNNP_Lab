@@ -1,0 +1,135 @@
+                                 CNNP- Skill 21
+                                         Koushik
+
+AVAILABILITY CHAIN, CARDINALITY, AND FLOW SAMPLING –
+Estimate service downtime, count monitoring time series and measure the
+accuracy of sampled flow records.
+Python 3 simulation • Open the folder containing skill21.py to run each step.
+
+STAGE 1 — Define a service chain
+Treat the gateway, application and database as required components. Use a 365-day
+year and assume independent failures.
+python3 skill21.py Koushik 1
+
+
+
+
+STAGE 2 — Calculate end-to-end availability
+Multiply the three availability fractions. Convert the unavailable fraction to
+minutes and compare it with a 99.9% service objective.
+python3 skill21.py Koushik 2
+
+
+
+
+Observation — A request needs all three components. Their combined availability
+is below the target even though each component is usually available.
+
+
+
+
+Koushik / CNNP Skill 21                                                          1/5
+STAGE 3 — Add a second application instance
+Allow either independent application instance to serve a request. Both must fail to
+interrupt this part of the chain. Keep the gateway and database unchanged.
+python3 skill21.py Koushik 3
+
+
+
+
+STAGE 4 — Check a shared dependency
+Add a common power supply with 99.9% availability. Both application instances
+require the same supply, so it appears only once in the chain.
+python3 skill21.py Koushik 4
+
+
+
+
+Observation — Duplicating application servers cannot remove downtime caused
+by a shared dependency.
+
+Expected downtime in minutes per year
+Single instance                                                              1,155.7
+Redundant pair                                                                 369.0
+Shared power                                                                   894.3
+
+
+
+
+Koushik / CNNP Skill 21                                                          2/5
+STAGE 5 — Count distinct label combinations
+Assume every combination occurs for one request counter. Multiply the distinct
+values of the four labels to estimate the full series count.
+python3 skill21.py Koushik 5
+
+
+
+
+STAGE 6 — Measure label growth
+Add a user ID label and assume each user can appear in every existing
+combination. At one sample per 15 seconds, calculate daily sample volume.
+python3 skill21.py Koushik 6
+
+
+
+
+Observation — This is a worst-case product. Keeping per-user detail in sampled
+events avoids multiplying the main counter by every user ID.
+
+
+
+
+Koushik / CNNP Skill 21                                                          3/5
+STAGE 7 — Generate a reference flow trace
+Create 10,000 synthetic flow records. Give every twentieth record a larger byte
+count. Keep the trace fixed while sampling.
+python3 skill21.py Koushik 7
+
+
+
+
+STAGE 8 — Estimate total bytes from a sample
+Retain each whole flow independently with probability p. Divide sampled bytes by
+p and compare with the exact total for the same trace.
+python3 skill21.py Koushik 8
+
+
+
+
+Observation — This estimate is unbiased under independent selection. A single
+trial can still miss large flows and produce substantial error.
+
+Contribution to total flow bytes
+Large flows                                                                 65.75%
+Other flows                                                                 34.25%
+
+
+
+
+Koushik / CNNP Skill 21                                                           4/5
+STAGE 9 — Repeat across 100 samples
+Keep the full trace unchanged. Change the sampling seed for each trial and
+calculate the mean and nearest-rank 95th percentile of absolute relative error.
+python3 skill21.py Koushik 9
+
+
+
+
+STAGE 10 — Choose a monitoring rate
+Use a 10% mean absolute error target. Select the lowest tested probability that
+meets it and calculate the expected number of records retained.
+python3 skill21.py Koushik 10
+
+
+
+
+RESULT — The independent application pair reduced expected outage from
+1155.7 to 369.0 minutes per year. The chosen flow sample retained 5% on average
+while meeting the mean error target on this trace.
+IETF RFC 7014 • Flow Selection Techniques
+
+
+
+
+Koushik / CNNP Skill 21                                                           5/5
+
