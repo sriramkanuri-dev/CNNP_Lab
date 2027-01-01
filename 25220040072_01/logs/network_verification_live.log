@@ -1,0 +1,35 @@
+Pending Linux lab verification
+$ ip netns add cnnp-a6ce86fa-a
+
+$ ip netns exec cnnp-a6ce86fa-a ip link set lo up
+
+$ ip netns add cnnp-a6ce86fa-b
+
+$ ip netns exec cnnp-a6ce86fa-b ip link set lo up
+
+$ ip link add veth-a netns cnnp-a6ce86fa-a type veth peer name veth-b netns cnnp-a6ce86fa-b
+
+$ ip netns exec cnnp-a6ce86fa-a ip addr add 10.12.0.1/24 dev veth-a
+
+$ ip netns exec cnnp-a6ce86fa-a ip link set veth-a up
+
+$ ip netns exec cnnp-a6ce86fa-b ip addr add 10.12.0.2/24 dev veth-b
+
+$ ip netns exec cnnp-a6ce86fa-b ip link set veth-b up
+
+$ ip netns exec cnnp-a6ce86fa-a python3 -c import socket; s=socket.create_connection(("10.12.0.2",1234),5); s.sendall(b"Hello from host1!"); assert s.recv(4096)==b"Hello from host1!"; s.close()
+
+$ ip netns exec cnnp-a6ce86fa-a python3 -c import socket; s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.sendto(b"x"*64,("10.12.0.2",1234))
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_01/logs/sender_capture.pcap -Y tcp.len > 0 -T fields -e frame.number -e frame.len -e ip.hdr_len
+Running as user "root" and group "root". This could be dangerous.
+4	83	20
+6	83	20
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_01/logs/sender_capture.pcap -Y udp.length > 8 -T fields -e frame.number -e frame.len -e ip.hdr_len
+Running as user "root" and group "root". This could be dangerous.
+11	106	20
+
+$ editcap -F pcapng /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_01/logs/sender_capture.pcap /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_01/logs/sender_capture.pcapng
+
+STAGE COMPLETED

@@ -1,0 +1,75 @@
+                                  CNNP- Skill 1
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+ENCAPSULATION BUILDER – Analyze the overhead introduced by protocol
+headers and determine how encapsulation affects network efficiency.
+
+STAGE 1 - Build the frame
+
+Use Ethernet II (14 bytes), IPv4 (20 bytes), TCP (20 bytes) or UDP (8 bytes). Assume no
+options, VLAN tag, padding or captured FCS.
+
+STAGE 2 - Perform the experiment
+
+Add the transport header to the payload, then add the IP header to obtain IP total length.
+Add 14 for the frame length. Divide payload by frame length and multiply by 100.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 1
+ Calculated Ethernet II / IPv4, no options or FCS
+
+
+
+
+The program writes 01.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                   Skill 01   /   1 of 2
+                                  CNNP- Skill 1
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Calculated Ethernet II / IPv4, no options or FCS
+
+ Type frame Ethernet IP transport IP-total payload efficiency
+ TCP 118 14 20 20 104 64 54.24%
+ UDP 106 14 20 8 92 64 60.38%
+ TCP 566 14 20 20 552 512 90.46%
+ UDP 554 14 20 8 540 512 92.42%
+ TCP 1514 14 20 20 1500 1460 96.43%
+ UDP 1502 14 20 8 1488 1460 97.20%
+ Encapsulation adds control fields at each layer. Ethernet identifies local
+ MAC endpoints and EtherType. IPv4 carries logical addresses, length, protocol
+ and TTL. TCP adds sequence and ACK numbers, flags and window control to
+ support reliable delivery. UDP uses ports, length and checksum. Overhead is
+ the non-payload portion. Fixed headers consume a larger fraction of short
+ frames.
+
+
+
+
+Result
+
+A 64-byte message occupies 118 bytes with TCP and 106 with UDP. At 1460 bytes, TCP
+efficiency reaches 96.43%.
+
+STAGE 5 - Pending lab verification
+
+In Wireshark select the active adapter, start capture, generate traffic and stop. Filter for
+tcp.len > 0 or udp.length > 8. Expand Ethernet II, IPv4 and the transport section. Compare
+actual header sizes and save sender_capture.pcapng.
+
+
+
+
+Koushik                                                                   Skill 01   /   2 of 2
+
