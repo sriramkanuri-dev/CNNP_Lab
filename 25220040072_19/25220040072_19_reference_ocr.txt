@@ -1,0 +1,105 @@
+Koushik | Skill 19 # python3 skill19.py Koushik 1
+
+Skill 19 | Koushik | Step 01 | Offline Python lab
+Carrier 2400 MHz distance 90 m
+
+Transmit power 17 dBm antenna gains +2, +2 dBi
+Other losses 3 dB noise floor -95 dBm
+
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 2
+
+Skill 19 | Koushik | Step 02 | Offline Python lab
+45 m path loss 73.11 dB
+90 m path loss 79.13 dB
+180 m path loss 85.15 dB
+
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 3
+
+Skill 19 | Koushik | Step 03 | Offline Python lab
+Received level = 17 + 2 + 2 - 3 - 79.13 dBm
+
+Rx power = -61.13 dBm
+
+Signal-to-noise ratio = 33.87 dB
+
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 4
+Skill 19 | Koushik | Step 04 | Offline Python lab
+MCS Min SNR (dB) PHY rate (Mbit/s)
+
+10) 4 6.5
+
+1 7 13.0
+
+2 10 19.5
+
+3 13 26.0
+
+4 17 39.0
+
+5 21 52.0
+
+6 24 58.5
+
+7 27 65.0
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 5
+Skill 19 | Koushik | Step 05 | Offline Python lab
+Extra loss SNR Selected rate
+0 dB 33.87 dB MCS 7 65.0 Mbit/s
+8 dB 25.87 dB MCS 6 58.5 Mbit/s
+16 dB 17.87 dB McS 4 39.0 Mbit/s
+24 dB 9.87 dB Mcs 1 13.0 Mbit/s
+32 dB 1.87 dB OUTAGE
+40 dB -6.13 dB OUTAGE
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 6
+
+Skill 19 | Koushik | Step 06 | Offline Python lab
+Application payload = 1400 bytes
+
+Bits before padding = 11494
+
+MCS 7: 45 symbols, 216 us with preamble
+
+MCS 4: 74 symbols, 332 us with preamble
+
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 7
+
+Skill 19 | Koushik | Step 07 | Offline Python lab
+DIFS 34 us backoff 67.5 us
+
+SIFS 16 us ACK 28 us
+
+Fixed and mean access cost = 145.5 us
+
+MCS 7 cycle = 361.5 us
+
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 8
+Skill 19 | Koushik | Step 08 | Offline Python lab
+MCS PHY Mbps Cycle us Goodput Mbps
+10) 6.5 1953.5 5.73
+2 19.5 773.5 14.48
+4 39.0 477.5 23.46
+6 58.5 381.5 29.36
+7 65.0 361.5 30.98
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 9
+Skill 19 | Koushik | Step 09 | Offline Python lab
+100 bytes 201.5 us efficiency 6.1%
+500 bytes 249.5 us efficiency 24.7%
+1400 bytes 361.5 us efficiency 47.7%
+Koushik | Skill 19 # fj
+Koushik | Skill 19 # python3 skill19.py Koushik 10
+Skill 19 | Koushik | Step 10 | Offline Python lab
+Random seed 43
+
+Predicted 361.50 us mean 361.97 us
+
+Range 294 to 429 us
+
+Koushik | Skill 19 # fj

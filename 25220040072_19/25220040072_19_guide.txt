@@ -1,0 +1,137 @@
+                                 CNNP- Skill 19
+                                         Koushik
+
+RF LINK BUDGET, MCS LADDER, AND CSMA AIRTIME ANALYSIS
+– Calculate received power, select a modulation and coding scheme (MCS) and
+estimate how long a Wi-Fi frame occupies the channel.
+Python 3 simulation • Open the folder containing skill19.py to run each step.
+
+STAGE 1 — Set the radio parameters
+Use a 2.4 GHz link with two identical antennas. Treat the noise floor and cable loss
+as fixed inputs to a free-space model.
+python3 skill19.py Koushik 1
+
+
+
+
+STAGE 2 — Calculate free-space path loss
+Use 32.44 + 20 log10(f) + 20 log10(d) with frequency in MHz and distance in km.
+Double the distance to test the result.
+python3 skill19.py Koushik 2
+
+
+
+
+Observation — Doubling the distance adds about 6.02 dB of free-space loss at the
+same frequency.
+
+
+
+
+Koushik / CNNP Skill 19                                                         1/5
+STAGE 3 — Complete the link budget
+Add both antenna gains to transmit power and subtract the cable and path losses.
+Subtract the noise floor from the received level to find SNR.
+python3 skill19.py Koushik 3
+
+
+
+
+STAGE 4 — Build the MCS ladder
+Use one spatial stream, 20 MHz bandwidth and long guard interval. The rates
+follow 802.11n. The SNR thresholds below are illustrative lab assumptions.
+python3 skill19.py Koushik 4
+
+
+
+
+Observation — Choose the highest index whose threshold is below or equal to the
+available SNR. Actual radio thresholds depend on the receiver.
+
+
+
+
+Koushik / CNNP Skill 19                                                        2/5
+STAGE 5 — Add attenuation
+Model extra wall and fading losses. Recalculate SNR for each loss and select a new
+index. Below the first threshold the model reports an outage.
+python3 skill19.py Koushik 5
+
+
+
+
+STAGE 6 — Count data symbols
+Include a 34-byte MAC overhead, 16 service bits and 6 tail bits. Round up to whole
+4 µs symbols and add a 36 µs preamble.
+python3 skill19.py Koushik 6
+
+
+
+
+Observation — A slower physical rate requires more symbols to carry the same
+number of bytes.
+
+Data transmission time in µs
+Baseline                                                                      216
+16 dB fade                                                                    332
+
+
+
+
+Koushik / CNNP Skill 19                                                       3/5
+STAGE 7 — Include contention and ACK time
+Assume an idle channel, a uniform initial backoff of 0–15 slots and a successful
+first attempt. Use the average of 7.5 slots.
+python3 skill19.py Koushik 7
+
+
+
+
+STAGE 8 — Compare payload throughput
+Divide useful payload bits by the complete cycle time in microseconds. Compare
+the physical rate with delivered payload per second.
+python3 skill19.py Koushik 8
+
+
+
+
+Observation — Even at the highest index, contention, framing and
+acknowledgement time reduce useful throughput.
+
+Useful throughput in Mbit/s
+MCS 0                                                                          5.73
+MCS 2                                                                         14.48
+MCS 4                                                                         23.46
+MCS 6                                                                         29.36
+MCS 7                                                                         30.98
+
+
+
+
+Koushik / CNNP Skill 19                                                            4/5
+STAGE 9 — Vary packet size
+Keep the baseline MCS and send three sizes. Compare the fraction of the cycle
+spent carrying application bits.
+python3 skill19.py Koushik 9
+
+
+
+
+STAGE 10 — Check the average with random backoff
+Draw 10,000 independent contention counters. Compare the sampled average with
+the analytical cycle time. Retries and collisions are excluded.
+python3 skill19.py Koushik 10
+
+
+
+
+RESULT — The baseline SNR was 33.87 dB. A 16 dB fade changed MCS 7 to
+MCS 4, increasing the cycle time from 361.5 to 477.5 µs for the same 1400-byte
+payload.
+Cisco • 802.11n modulation and coding rates, page 52
+
+
+
+
+Koushik / CNNP Skill 19                                                         5/5
+
