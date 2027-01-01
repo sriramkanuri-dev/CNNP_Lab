@@ -1,0 +1,68 @@
+                                 CNNP- Skill 4
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+PERCENTILES, BANDWIDTH-DELAY PRODUCT (BDP), AND BUFFER
+ANALYSIS – Establish network performance baselines, introduce network
+impairments, and analyze latency percentiles to identify misleading performance
+measurements.
+
+STAGE 1 - Establish a baseline
+
+Create 100 baseline RTT samples of 20 ms. Replace six observations with 100 ms in the
+impaired series. Use a nominal link rate of 100 Mbps.
+
+STAGE 2 - Perform the experiment
+
+Sort the samples. For percentile p select rank ceil(p x N). Compute bandwidth-delay
+product in bytes as rate in bits/s times RTT in seconds divided by eight.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 4
+ Synthetic RTT samples, 100 Mbps
+
+
+
+
+The program writes 04.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                 Skill 04   /   1 of 2
+                                  CNNP- Skill 4
+       Koushik    /   Computer Networks and Network Programming      /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Synthetic RTT samples, 100 Mbps
+
+ mean, p50, p95, p99 (ms) 20 20 20 20
+ mean, p50, p95, p99 (ms) 24.8 20 100 100
+ Baseline BDP bytes 250000.0 Extra delay for a full 500000 byte queue (ms)
+ 40.0
+
+
+
+
+Result
+
+The median stayed at 20 ms while p95 rose to 100 ms. A 500 kB queue adds 40 ms when
+full. The baseline BDP is 250 kB.
+
+STAGE 5 - Pending lab verification
+
+Start iperf3 -s on the server. On the client run iperf3 -c SERVER_IP -t 30 and collect ping
+samples in parallel. Repeat with controlled impairment on the lab link. Report packet loss
+separately from RTT percentiles.
+
+
+
+
+Koushik                                                                  Skill 04   /   2 of 2
+

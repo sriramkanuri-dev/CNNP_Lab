@@ -1,0 +1,5 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_04/25220040072_04.py', '4']
+[(20, 20, 20, 20), (24.8, 20, 100, 100)]
+250000.0
+40.0
+validated: nearest rank percentiles

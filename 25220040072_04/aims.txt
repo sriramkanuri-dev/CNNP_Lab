@@ -1,0 +1,9 @@
+                                 CNNP- Skill 4
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+PERCENTILES, BANDWIDTH-DELAY PRODUCT (BDP), AND BUFFER
+ANALYSIS – Establish network performance baselines, introduce network
+impairments, and analyze latency percentiles to identify misleading performance
+measurements.
+

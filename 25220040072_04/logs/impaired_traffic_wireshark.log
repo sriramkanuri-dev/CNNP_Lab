@@ -1,0 +1,7 @@
+capture=impaired.pcap
+filter=icmp or tcp.port == 5201
+matching_packets=38753
+first_frame=1
+ ** (wireshark:81342) 13:21:12.913407 [GUI WARNING] -- SoftwareUpdate: PackageKit: The name is not activatable
+Focused window {"id": 55, "title": "impaired.pcap", "app_id": "org.wireshark.Wireshark", "pid": 81342, "workspace_id": 7, "is_focused": true, "is_floating": false, "is_urgent": false, "layout": {"pos_in_scrolling_layout": [2, 1], "tile_size": [1334.0, 694.0], "window_size": [1334, 694], "tile_pos_in_workspace_view": [16.0, 58.0], "window_offset_in_tile": [0.0, 0.0]}, "focus_timestamp": {"secs": 10717, "nanos": 904239644}}
+Captured actual compositor screenshot: /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_04/screenshots/impaired_traffic_wireshark.png
