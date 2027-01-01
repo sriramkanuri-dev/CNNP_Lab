@@ -1,0 +1,192 @@
+Command: ['sudo', '--', '/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/live.py', '16', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_16/logs']
+$ ip netns add cnnp-4a50dd67-lan
+
+$ ip netns exec cnnp-4a50dd67-lan ip link set lo up
+
+$ ip netns add cnnp-4a50dd67-edge
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set lo up
+
+$ ip netns add cnnp-4a50dd67-site
+
+$ ip netns exec cnnp-4a50dd67-site ip link set lo up
+
+NAT/VXLAN
+$ ip link add pc netns cnnp-4a50dd67-lan type veth peer name inside netns cnnp-4a50dd67-edge
+
+$ ip netns exec cnnp-4a50dd67-lan ip addr add 10.16.0.2/24 dev pc
+
+$ ip netns exec cnnp-4a50dd67-lan ip link set pc up
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 10.16.0.1/24 dev inside
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set inside up
+
+$ ip link add main0 netns cnnp-4a50dd67-edge type veth peer name main1 netns cnnp-4a50dd67-site
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 10.16.1.1/30 dev main0
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set main0 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 10.16.1.2/30 dev main1
+
+$ ip netns exec cnnp-4a50dd67-site ip link set main1 up
+
+$ ip link add alt0 netns cnnp-4a50dd67-edge type veth peer name alt1 netns cnnp-4a50dd67-site
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 10.16.2.1/30 dev alt0
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set alt0 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 10.16.2.2/30 dev alt1
+
+$ ip netns exec cnnp-4a50dd67-site ip link set alt1 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 192.0.2.16/32 dev lo
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+
+$ ip netns exec cnnp-4a50dd67-lan ip route add default via 10.16.0.1
+
+$ ip netns exec cnnp-4a50dd67-edge ip route add 192.0.2.16/32 via 10.16.1.2
+
+$ ip netns exec cnnp-4a50dd67-site ip route get 10.16.0.2
+RTNETLINK answers: Network is unreachable
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge nft add table ip cnnp
+
+$ ip netns exec cnnp-4a50dd67-edge nft add chain ip cnnp post { type nat hook postrouting priority srcnat; policy accept; }
+
+$ ip netns exec cnnp-4a50dd67-edge nft add rule ip cnnp post ip saddr 10.16.0.0/24 ip daddr 192.0.2.16 counter masquerade
+
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+64 bytes from 192.0.2.16: icmp_seq=1 ttl=63 time=0.086 ms
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.086/0.086/0.086/0.000 ms
+
+$ ip netns exec cnnp-4a50dd67-edge nft list table ip cnnp
+table ip cnnp {
+	chain post {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 10.16.0.0/24 ip daddr 192.0.2.16 counter packets 1 bytes 84 masquerade
+	}
+}
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 10.16.2.2
+PING 10.16.2.2 (10.16.2.2) 56(84) bytes of data.
+64 bytes from 10.16.2.2: icmp_seq=1 ttl=64 time=0.078 ms
+
+--- 10.16.2.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.078/0.078/0.078/0.000 ms
+
+250 ms budget; 100 ms reaction
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ip link set main0 down
+
+$ ip netns exec cnnp-4a50dd67-edge ip route replace 192.0.2.16/32 via 10.16.2.2
+
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+64 bytes from 192.0.2.16: icmp_seq=1 ttl=63 time=0.088 ms
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.088/0.088/0.088/0.000 ms
+
+recovery ms 116.99780100025237
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ip link add vx16 type vxlan id 16 local 10.16.2.1 remote 10.16.2.2 dev alt0 dstport 4789
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set vx16 mtu 1450 up
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 172.16.16.1/30 dev vx16
+
+$ ip netns exec cnnp-4a50dd67-site ip link add vx16 type vxlan id 16 local 10.16.2.2 remote 10.16.2.1 dev alt1 dstport 4789
+
+$ ip netns exec cnnp-4a50dd67-site ip link set vx16 mtu 1450 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 172.16.16.2/30 dev vx16
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 -M do -s 1422 172.16.16.2
+PING 172.16.16.2 (172.16.16.2) 1422(1450) bytes of data.
+1430 bytes from 172.16.16.2: icmp_seq=1 ttl=64 time=0.141 ms
+
+--- 172.16.16.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.141/0.141/0.141/0.000 ms
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 -M do -s 1423 172.16.16.2
+PING 172.16.16.2 (172.16.16.2) 1423(1451) bytes of data.
+ping: sendmsg: Message too long
+
+--- 172.16.16.2 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+
+STAGE COMPLETED
+
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+64 bytes from 192.0.2.16: icmp_seq=1 ttl=63 time=0.082 ms
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.082/0.082/0.082/0.000 ms
+
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 -M do -s 1422 172.16.16.2
+PING 172.16.16.2 (172.16.16.2) 1422(1450) bytes of data.
+1430 bytes from 172.16.16.2: icmp_seq=1 ttl=64 time=0.077 ms
+
+--- 172.16.16.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.077/0.077/0.077/0.000 ms
+
+STAGE COMPLETED
+
+$ ip netns pids cnnp-4a50dd67-site
+
+$ ip netns del cnnp-4a50dd67-site
+
+$ ip netns pids cnnp-4a50dd67-edge
+
+$ ip netns del cnnp-4a50dd67-edge
+
+$ ip netns pids cnnp-4a50dd67-lan
+
+$ ip netns del cnnp-4a50dd67-lan
+

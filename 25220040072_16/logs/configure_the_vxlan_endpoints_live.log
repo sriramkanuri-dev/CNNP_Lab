@@ -1,0 +1,14 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ip link add vx16 type vxlan id 16 local 10.16.2.1 remote 10.16.2.2 dev alt0 dstport 4789
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set vx16 mtu 1450 up
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 172.16.16.1/30 dev vx16
+
+$ ip netns exec cnnp-4a50dd67-site ip link add vx16 type vxlan id 16 local 10.16.2.2 remote 10.16.2.1 dev alt1 dstport 4789
+
+$ ip netns exec cnnp-4a50dd67-site ip link set vx16 mtu 1450 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 172.16.16.2/30 dev vx16
+
+STAGE COMPLETED

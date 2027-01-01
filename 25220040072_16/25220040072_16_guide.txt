@@ -1,0 +1,131 @@
+                                 CNNP- Skill 16
+                                          Koushik
+
+CONVERGENCE BUDGET, NAT, AND OVERLAY MTU – Measure
+recovery after a controlled route change, configure source NAT and identify the
+largest packet that fits an IPv4 VXLAN path.
+Ubuntu on WSL 2 • Isolated virtual network • Run all stages with sudo bash run-lab.sh 16.
+
+STAGE 1 — Create the three-node network
+Connect the client to the edge router. Connect the router to the site with primary and
+backup links. Assign 192.0.2.16 to the site loopback.
+python3 skill16.py 1
+
+
+
+
+STAGE 2 — Check forward and return routes
+Enable forwarding inside the edge router. Send traffic for the site through main0.
+Check whether the site can route replies to 10.16.0.2.
+python3 skill16.py 2
+
+
+
+
+Observation — The edge knows the destination. The site has no route back to the
+private client. The first interface snapshot is taken during link setup. The later ping
+checks confirm connectivity.
+
+
+Koushik / CNNP Skill 16                                                                     1/5
+STAGE 3 — Reproduce a missing reply
+Send one ping from the client before enabling NAT. The destination has no route
+for the source subnet, so the reply cannot return.
+python3 skill16.py 3
+
+
+
+
+STAGE 4 — Enable source NAT
+Apply an nftables masquerade rule only to lab traffic from 10.16.0.0/24 to
+192.0.2.16. Retry the ping and check the rule counter.
+python3 skill16.py 4
+
+
+
+
+Observation — The rule matched the probe. The site now replies to the edge
+interface, and the router translates the reply back to the client.
+
+
+
+
+Koushik / CNNP Skill 16                                                       2/5
+STAGE 5 — Set a recovery budget
+Confirm that main0 is selected and that the backup neighbour is reachable. Set a
+250 ms lab target and a deliberate 100 ms reaction delay.
+python3 skill16.py 5
+
+
+
+
+STAGE 6 — Time a controlled switchover
+Disable main0, wait 100 ms and replace the static route through alt0. Measure
+elapsed time from the start of the change to the first successful client probe.
+python3 skill16.py 6
+
+
+
+
+Observation — The measured interval includes the scripted wait, route installation
+and probe overhead. This is a controlled static-route change, not a routing protocol
+timer.
+
+Time to restore the route in milliseconds
+Link shutdown                                                                   3.39
+Wait and update                                                               106.39
+Successful probe                                                                6.53
+
+
+
+
+Koushik / CNNP Skill 16                                                           3/5
+STAGE 7 — Configure the VXLAN endpoints
+Use VNI 16 and UDP port 4789 across the backup path. Reserve 20 bytes for outer
+IPv4, 8 for UDP, 8 for VXLAN and 14 for the inner Ethernet header.
+python3 skill16.py 7
+
+
+
+
+STAGE 8 — Probe the largest valid payload
+Set the VXLAN interface MTU to 1,450 bytes. Subtract the inner IPv4 and ICMP
+headers, then send 1,422 payload bytes with fragmentation disabled.
+python3 skill16.py 8
+
+
+
+
+Observation — The 1,450-byte inner IP packet fits. The reply shows 1,430 bytes
+because ping counts the 8-byte ICMP header but excludes the 20-byte IPv4 header.
+
+
+
+
+Koushik / CNNP Skill 16                                                      4/5
+STAGE 9 — Exceed the MTU by one byte
+Send 1,423 payload bytes under the same conditions. Check the local size error
+before attributing the failure to routing or translation.
+python3 skill16.py 9
+
+
+
+
+STAGE 10 — Retest both paths
+Confirm site reachability over the backup route. Reduce the overlay payload to
+1,422 bytes and verify two replies. Remove the temporary network namespaces.
+python3 skill16.py 10
+
+
+
+
+RESULT — The backup route restored connectivity in 116.31 ms, within the 250
+ms target. Source NAT repaired the missing return path. The overlay passed a
+1,450-byte inner IP packet and rejected 1,451 bytes.
+IETF RFC 7348 • VXLAN encapsulation and MTU considerations
+
+
+
+
+Koushik / CNNP Skill 16                                                          5/5
+

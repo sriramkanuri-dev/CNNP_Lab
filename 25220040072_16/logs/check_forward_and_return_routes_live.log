@@ -1,0 +1,12 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+
+$ ip netns exec cnnp-4a50dd67-lan ip route add default via 10.16.0.1
+
+$ ip netns exec cnnp-4a50dd67-edge ip route add 192.0.2.16/32 via 10.16.1.2
+
+$ ip netns exec cnnp-4a50dd67-site ip route get 10.16.0.2
+RTNETLINK answers: Network is unreachable
+
+STAGE COMPLETED

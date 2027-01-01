@@ -1,0 +1,24 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge nft add table ip cnnp
+
+$ ip netns exec cnnp-4a50dd67-edge nft add chain ip cnnp post { type nat hook postrouting priority srcnat; policy accept; }
+
+$ ip netns exec cnnp-4a50dd67-edge nft add rule ip cnnp post ip saddr 10.16.0.0/24 ip daddr 192.0.2.16 counter masquerade
+
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+64 bytes from 192.0.2.16: icmp_seq=1 ttl=63 time=0.086 ms
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.086/0.086/0.086/0.000 ms
+
+$ ip netns exec cnnp-4a50dd67-edge nft list table ip cnnp
+table ip cnnp {
+	chain post {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 10.16.0.0/24 ip daddr 192.0.2.16 counter packets 1 bytes 84 masquerade
+	}
+}
+
+STAGE COMPLETED

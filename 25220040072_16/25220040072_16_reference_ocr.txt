@@ -1,0 +1,136 @@
+Koushik | Skill 16 # python3 skill16.py 1
+
+Koushik | Skill 16 | Stage 01 | Ubuntu network lab
+lan pc@if2 UP 10.16.0.2/24
+
+edge inside@if2 DOWN 10.16.0.1/24
+maino@if2 UP 10.16.1.1/30
+
+alto@if3 UP 10.16.2.1/30
+
+site lo UNKNOWN 192.0.2.16/32
+mainl@if3 UP 10.16.1.2/30
+
+alti@if4 UP 10.16.2.2/30
+
+Koushik | Skill 16 # ff
+Koushik | Skill 16 # python3 skill16.py 2
+
+Koushik | Skill 16 | Stage 02 | Ubuntu network lab
+net.ipv4.ip forward = 1
+
+192.0.2.16 via 10.16.1.2 dev main® src 10.16.1.1 uid 0
+Site return route for private client:
+
+RTNETLINK answers: Network is unreachable
+
+Koushik | Skill 16 # fj
+Koushik | Skill 16 # python3 skill16.py 3
+
+Koushik | Skill 16 | Stage 03 | Ubuntu network lab
+
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+
+--- 192.0.2.16 ping statistics ---
+
+1 packets transmitted, © received, 100% packet loss, time Oms
+Source 10.16.0.2 has no return path at site.
+
+Koushik | Skill 16 # fj
+Koushik | Skill 16 # python3 skilll6.py 4
+Koushik | Skill 16 | Stage 04 | Ubuntu network lab
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time Oms
+rtt min/avg/max/mdev = 0.063/0.063/0.063/0.000 ms
+table ip cnnp {
+chain post {
+type nat hook postrouting priority srcnat; policy accept;
+ip saddr 10.16.0.0/24 ip daddr 192.0.2.16 counter packets 1 bytes 84
+masquerade
+}
+}
+Koushik | Skill 16 # ff
+Koushik | Skill 16 # python3 skill16.py 5
+
+Koushik | Skill 16 | Stage 05 | Ubuntu network lab
+192.0.2.16 via 10.16.1.2 dev main® src 10.16.1.1 uid 0
+Backup neighbour
+
+10.16.2.2 Lladdr f2:c4:5a:00:98:88 REACHABLE
+
+Lab recovery budget 250 ms; planned reaction time 100 ms
+Koushik | Skill 16 # fj
+Koushik | Skill 16 # python3 skill16.py 6
+
+Koushik | Skill 16 | Stage 06 | Ubuntu network lab
+Disable mainO 3.39 ms
+
+Wait and install route 106.39 ms
+
+Probe successful 6.53 ms
+
+Total recovery 116.31 ms
+
+Budget: PASS
+
+192.0.2.16 via 10.16.2.2 dev altO src 10.16.2.1 uid 0
+Koushik | Skill 16 # fj
+Koushik | Skill 16 # python3 skill16.py 7
+
+Koushik | Skill 16 | Stage 07 | Ubuntu network lab
+
+edge 172.16.16.1/30 VXLAN VNI 16
+
+site 172.16.16.2/30 VXLAN VNI 16
+
+vx16 UNKNOWN fa:cQ:8c:54:cc:40 <BROADCAST ,MULTICAST ,UP, LOWER UP>
+Outer IP MTU 1500 - (20 + 8 + 8 + 14) = 1450 bytes
+
+Koushik | Skill 16 # ff
+Koushik | Skill 16 # python3 skill16.py 8
+
+Koushik | Skill 16 | Stage 08 | Ubuntu network lab
+ICMP payload 1422 + 28 bytes of inner headers = 1450
+
+PING 172.16.16.2 (172.16.16.2) 1422(1450) bytes of data.
+1430 bytes from 172.16.16.2: icmp seq=1 ttl=64 time=0.100 ms
+--- 172.16.16.2 ping statistics ---
+
+1 packets transmitted, 1 received, 0% packet loss, time Oms
+rtt min/avg/max/mdev = 0.100/0.100/0.100/0.000 ms
+
+Koushik | Skill 16 # ff
+Koushik | Skill 16 # python3 skill16.py 9
+
+Koushik | Skill 16 | Stage 09 | Ubuntu network lab
+
+ICMP payload 1423 + 28 bytes of inner headers = 1451
+
+PING 172.16.16.2 (172.16.16.2) 1423(1451) bytes of data.
+
+ping: sendmsg: Message too long
+
+--- 172.16.16.2 ping statistics ---
+
+1 packets transmitted, © received, +1 errors, 100% packet loss, time Oms
+Koushik | Skill 16 # fj
+Koushik | Skill 16 # python3 skill16.py 10
+
+Koushik | Skill 16 | Stage 10 | Ubuntu network lab
+Underlay via backup:
+
+--- 192.0.2.16 ping statistics ---
+
+1 packets transmitted, 1 received, 0% packet loss, time Oms
+rtt min/avg/max/mdev = 0.094/0.094/0.094/0.000 ms
+
+Overlay after lowering the payload to 1422 bytes:
+
+--- 172.16.16.2 ping statistics ---
+
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.072/0.079/0.087/0.007 ms
+
+Lab namespaces remaining: none
+
+Koushik | Skill 16 # fj

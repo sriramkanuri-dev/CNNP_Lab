@@ -1,0 +1,11 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 10.16.2.2
+PING 10.16.2.2 (10.16.2.2) 56(84) bytes of data.
+64 bytes from 10.16.2.2: icmp_seq=1 ttl=64 time=0.078 ms
+
+--- 10.16.2.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.078/0.078/0.078/0.000 ms
+
+250 ms budget; 100 ms reaction
+STAGE COMPLETED

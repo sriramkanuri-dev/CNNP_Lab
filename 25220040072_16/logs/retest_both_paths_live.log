@@ -1,0 +1,18 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+64 bytes from 192.0.2.16: icmp_seq=1 ttl=63 time=0.082 ms
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.082/0.082/0.082/0.000 ms
+
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 -M do -s 1422 172.16.16.2
+PING 172.16.16.2 (172.16.16.2) 1422(1450) bytes of data.
+1430 bytes from 172.16.16.2: icmp_seq=1 ttl=64 time=0.077 ms
+
+--- 172.16.16.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.077/0.077/0.077/0.000 ms
+
+STAGE COMPLETED

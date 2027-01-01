@@ -1,0 +1,34 @@
+NAT/VXLAN
+$ ip link add pc netns cnnp-4a50dd67-lan type veth peer name inside netns cnnp-4a50dd67-edge
+
+$ ip netns exec cnnp-4a50dd67-lan ip addr add 10.16.0.2/24 dev pc
+
+$ ip netns exec cnnp-4a50dd67-lan ip link set pc up
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 10.16.0.1/24 dev inside
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set inside up
+
+$ ip link add main0 netns cnnp-4a50dd67-edge type veth peer name main1 netns cnnp-4a50dd67-site
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 10.16.1.1/30 dev main0
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set main0 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 10.16.1.2/30 dev main1
+
+$ ip netns exec cnnp-4a50dd67-site ip link set main1 up
+
+$ ip link add alt0 netns cnnp-4a50dd67-edge type veth peer name alt1 netns cnnp-4a50dd67-site
+
+$ ip netns exec cnnp-4a50dd67-edge ip addr add 10.16.2.1/30 dev alt0
+
+$ ip netns exec cnnp-4a50dd67-edge ip link set alt0 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 10.16.2.2/30 dev alt1
+
+$ ip netns exec cnnp-4a50dd67-site ip link set alt1 up
+
+$ ip netns exec cnnp-4a50dd67-site ip addr add 192.0.2.16/32 dev lo
+
+STAGE COMPLETED

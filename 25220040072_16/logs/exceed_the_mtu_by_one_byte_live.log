@@ -1,0 +1,10 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ping -n -c 1 -W 2 -M do -s 1423 172.16.16.2
+PING 172.16.16.2 (172.16.16.2) 1423(1451) bytes of data.
+ping: sendmsg: Message too long
+
+--- 172.16.16.2 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+
+STAGE COMPLETED

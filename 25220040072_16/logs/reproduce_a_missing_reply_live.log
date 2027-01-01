@@ -1,0 +1,9 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+
+STAGE COMPLETED

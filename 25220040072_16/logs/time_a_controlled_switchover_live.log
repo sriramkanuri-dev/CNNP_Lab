@@ -1,0 +1,15 @@
+NAT/VXLAN
+$ ip netns exec cnnp-4a50dd67-edge ip link set main0 down
+
+$ ip netns exec cnnp-4a50dd67-edge ip route replace 192.0.2.16/32 via 10.16.2.2
+
+$ ip netns exec cnnp-4a50dd67-lan ping -n -c 1 -W 2 192.0.2.16
+PING 192.0.2.16 (192.0.2.16) 56(84) bytes of data.
+64 bytes from 192.0.2.16: icmp_seq=1 ttl=63 time=0.088 ms
+
+--- 192.0.2.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.088/0.088/0.088/0.000 ms
+
+recovery ms 116.99780100025237
+STAGE COMPLETED
