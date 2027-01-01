@@ -1,0 +1,8 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_10/25220040072_10.py', '10']
+(100, 100, 50, 300)
+(120, 102.5, 42.5, 272.5)
+(90, 100.9375, 35.0, 240.9375)
+('timeout', 481.875)
+(110, 102.0703125, 28.515625, 216.1328125)
+('duplicate ACKs', 3, 'fast retransmit 101')
+validated: RTO

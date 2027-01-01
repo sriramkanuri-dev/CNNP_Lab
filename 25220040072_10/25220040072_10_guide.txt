@@ -1,0 +1,70 @@
+                                CNNP- Skill 10
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+RTO ESTIMATION AND LOSS RECOVERY – Estimate retransmission
+timeout(RTO), implement loss-recovery mechanisms, and validate the TCP stack
+under packet-loss conditions in preparation for interoperability testing.
+
+STAGE 1 - Initialize the estimator
+
+Use RTT samples in milliseconds. Set SRTT to the first sample and RTTVAR to half the
+first sample. Apply the lab-specific 200 ms lower bound.
+
+STAGE 2 - Perform the experiment
+
+Update RTTVAR using 0.75 times the old variation plus 0.25 times the absolute error
+against the old SRTT. Update SRTT with weight 0.125 for the new sample. Set RTO to
+max(200, SRTT + 4 x RTTVAR).
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 10
+ RTO model with guide minimum 200 ms
+
+
+
+
+The program writes 10.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                 Skill 10   /   1 of 2
+                               CNNP- Skill 10
+      Koushik    /   Computer Networks and Network Programming     /   25CS2208E
+
+
+STAGE 4 - Observations
+
+RTO model with guide minimum 200 ms
+
+ RTT SRTT RTTVAR RTO ms 100 100 50.0 300.0
+ RTT SRTT RTTVAR RTO ms 120 102.5 42.5 272.5
+ RTT SRTT RTTVAR RTO ms 90 100.9375 35.0 240.9375
+ timeout retransmit, skip ambiguous RTT, backoff 481.875
+ RTT SRTT RTTVAR RTO ms 110 102.0703125 28.515625 216.1328125
+ 3 duplicate ACKs: fast retransmit 101
+
+
+
+
+Result
+
+A timeout doubles the prior RTO. Skip ambiguous retransmission samples. In a separate
+sequence, an original ACK followed by three duplicate ACKs triggers fast retransmission.
+
+STAGE 5 - Pending lab verification
+
+Compile the Week 10 estimator with gcc -Wall -DRTO_TEST -o rto rto.c -lm. Compare
+expected values. Then test timer and duplicate-ACK recovery separately on the Week 09
+TUN stack.
+
+
+
+
+Koushik                                                                Skill 10   /   2 of 2
+

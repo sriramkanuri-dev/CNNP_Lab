@@ -1,0 +1,85 @@
+Pending Linux lab verification
+Reconstructed Linux alternative to missing guide companion files.
+$ gcc -Wall -DRTO_TEST -o /tmp/cnnp-5334013dt9ctkx54/rto /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_10/rto.c -lm
+
+$ /tmp/cnnp-5334013dt9ctkx54/rto
+100 100.0000 50.0000 300.0000
+120 102.5000 42.5000 272.5000
+90 100.9375 35.0000 240.9375
+timeout backoff 481.8750; ambiguous RTT skipped
+110 102.0703 28.5156 216.1328
+
+$ ip netns add cnnp-5334013d-tun
+
+$ ip netns exec cnnp-5334013d-tun ip link set lo up
+
+$ ip netns exec cnnp-5334013d-tun ip tuntap add dev tun0 mode tun
+
+$ ip netns exec cnnp-5334013d-tun ip addr add 10.9.0.1/24 dev tun0
+
+$ ip netns exec cnnp-5334013d-tun ip link set tun0 up
+
+$ ip netns exec cnnp-5334013d-tun python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tun_reconstruction.py 10
+TUN device attached; peer ISN=100
+TX seq 100 ack 0 flags 0x2 payload 
+RX seq 1337088666 ack 101 flags 0x12 payload_bytes 0
+TX seq 101 ack 1337088667 flags 0x10 payload 
+ESTABLISHED: SYN consumes one sequence number; ACK consumes zero
+Timeout trial: deliberate ACK discard at sender, not wire loss
+TX seq 101 ack 1337088667 flags 0x18 payload 54494d4552
+RX seq 1337088667 ack 106 flags 0x10 payload_bytes 0
+TX seq 101 ack 1337088667 flags 0x18 payload 54494d4552
+RX seq 1337088667 ack 106 flags 0x10 payload_bytes 0
+TX seq 106 ack 1337088667 flags 0x11 payload 
+RX seq 1337088667 ack 107 flags 0x11 payload_bytes 0
+TX seq 107 ack 1337088668 flags 0x10 payload 
+Closed: FIN consumed one sequence number
+RTO expired 300.09 ms; backed-off RTO 600.0 ms; ambiguous RTT excluded
+TX seq 100 ack 0 flags 0x2 payload 
+RX seq 1152571835 ack 101 flags 0x12 payload_bytes 0
+TX seq 101 ack 1152571836 flags 0x10 payload 
+ESTABLISHED: SYN consumes one sequence number; ACK consumes zero
+Duplicate-ACK trial: omit A on initial transmit; emit later bytes
+TX seq 102 ack 1152571836 flags 0x18 payload 42
+RX seq 1152571836 ack 101 flags 0x10 payload_bytes 0
+TX seq 103 ack 1152571836 flags 0x18 payload 43
+RX seq 1152571836 ack 101 flags 0x10 payload_bytes 0
+TX seq 104 ack 1152571836 flags 0x18 payload 44
+RX seq 1152571836 ack 101 flags 0x10 payload_bytes 0
+TX seq 101 ack 1152571836 flags 0x18 payload 41
+RX seq 1152571836 ack 105 flags 0x10 payload_bytes 0
+TX seq 105 ack 1152571836 flags 0x11 payload 
+RX seq 1152571836 ack 106 flags 0x11 payload_bytes 0
+TX seq 106 ack 1152571837 flags 0x10 payload 
+Closed: FIN consumed one sequence number
+PASS: 3 duplicate ACKs triggered recovery; verified cumulative ACK 105
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_10/logs/tcp.pcap -Y tcp -T fields -e tcp.seq_raw -e tcp.ack_raw -e tcp.flags -e tcp.len
+Running as user "root" and group "root". This could be dangerous.
+100	0	0x0002	0
+1337088666	101	0x0012	0
+101	1337088667	0x0010	0
+101	1337088667	0x0018	5
+1337088667	106	0x0010	0
+101	1337088667	0x0018	5
+1337088667	106	0x0010	0
+106	1337088667	0x0011	0
+1337088667	107	0x0011	0
+107	1337088668	0x0010	0
+100	0	0x0002	0
+1152571835	101	0x0012	0
+101	1152571836	0x0010	0
+102	1152571836	0x0018	1
+1152571836	101	0x0010	0
+103	1152571836	0x0018	1
+1152571836	101	0x0010	0
+104	1152571836	0x0018	1
+1152571836	101	0x0010	0
+101	1152571836	0x0018	1
+1152571836	105	0x0010	0
+105	1152571836	0x0011	0
+1152571836	106	0x0011	0
+106	1152571837	0x0010	0
+
+Reconstructed TUN user peer + Linux kernel receiver verified actual application delivery ['54494d4552', '41424344']
+STAGE COMPLETED

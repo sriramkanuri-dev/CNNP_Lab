@@ -1,0 +1,4 @@
+tcpdump: listening on tun0, link-type RAW (Raw IPv4/IPv6), snapshot length 262144 bytes
+24 packets captured
+24 packets received by filter
+0 packets dropped by kernel

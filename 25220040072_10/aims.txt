@@ -1,0 +1,8 @@
+                                CNNP- Skill 10
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+RTO ESTIMATION AND LOSS RECOVERY – Estimate retransmission
+timeout(RTO), implement loss-recovery mechanisms, and validate the TCP stack
+under packet-loss conditions in preparation for interoperability testing.
+
