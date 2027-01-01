@@ -1,0 +1,138 @@
+                                 CNNP- Skill 20
+                                         Koushik
+
+CHANNEL PLANNING, AIRTIME FAIRNESS, AND CONSTRAINED
+LINKS – Compare Wi-Fi channel assignments and scheduling policies, then
+identify the bottleneck when a shared backhaul limits throughput.
+Python 3 simulation • Open the folder containing skill20.py to run each step.
+
+STAGE 1 — Map neighbouring access points
+Model four access points on the 2.4 GHz band. Each pair has an assumed
+interference weight. A larger weight makes co-channel operation more costly.
+python3 skill20.py Koushik 1
+
+
+
+
+STAGE 2 — Score the original plan
+Place all access points on channel 1. Sum the weights of neighbouring pairs using
+the same channel. This is a planning score, not a measured noise level.
+python3 skill20.py Koushik 2
+
+
+
+
+Observation — Several high-weight pairs compete on the same channel. Reuse is
+unavoidable with four access points and three channels.
+
+
+Koushik / CNNP Skill 20                                                         1/5
+STAGE 3 — Search the channel combinations
+Enumerate all assignments using the 20 MHz channel choices 1, 6 and 11. Choose
+the first minimum-cost plan in ascending order.
+python3 skill20.py Koushik 3
+
+
+
+
+STAGE 4 — Remove one available channel
+Repeat the search with channels 1 and 6 only. Compare the minimum interference
+score and the number of conflicting pairs.
+python3 skill20.py Koushik 4
+
+
+
+
+Observation — The score includes only co-channel overlap. Walls, neighbouring
+networks and channel width also matter in an actual deployment.
+
+Co-channel overlap score
+One channel                                                                  21
+Two channels                                                                  5
+Three channels                                                                2
+
+
+
+
+Koushik / CNNP Skill 20                                                     2/5
+STAGE 5 — Estimate client airtime
+Model three clients sending 1,200-byte payloads. Add a fixed 180 µs to each
+transmission for access and framing. Ignore retries.
+python3 skill20.py Koushik 5
+
+
+
+
+STAGE 6 — Give each client one packet per turn
+Compute the airtime share from each frame duration. Give every client the same
+number of packets in one round.
+python3 skill20.py Koushik 6
+
+
+
+
+Observation — Equal packet counts give the same useful rate to each client, but
+the slowest client consumes the most airtime.
+
+Airtime share with equal packet counts
+Client 1                                                                      54.9%
+Client 2                                                                      25.0%
+Client 3                                                                      20.0%
+
+
+
+
+Koushik / CNNP Skill 20                                                        3/5
+STAGE 7 — Give each client equal airtime
+Give each saturated client one third of the transmission time. Use a continuous
+average so that fractional packets represent long-term rates.
+python3 skill20.py Koushik 7
+
+
+
+
+STAGE 8 — Evaluate both kinds of fairness
+Calculate Jain’s index as the squared sum divided by the client count times the sum
+of squares. Compute it separately for airtime and payload rates.
+python3 skill20.py Koushik 8
+
+
+
+
+Observation — An index of 1 indicates an equal split of the chosen resource.
+Equal airtime and equal payload rate answer different questions.
+
+Combined payload rate in Mbit/s
+Equal packets                                                                     16.14
+Equal airtime                                                                     19.37
+
+
+
+
+Koushik / CNNP Skill 20                                                            4/5
+STAGE 9 — Constrain the backhaul
+Cap aggregate throughput at the smaller of the wireless payload rate and the
+available backhaul. Keep all three clients busy.
+python3 skill20.py Koushik 9
+
+
+
+
+STAGE 10 — Check the per-client shares
+Apply the tightest backhaul limit proportionally to each equal-airtime payload rate.
+Confirm the sum equals the link budget.
+python3 skill20.py Koushik 10
+
+
+
+
+RESULT — The best three-channel plan reduced the overlap score from 21 to 2.
+Equal airtime yielded 19.37 Mbit/s on the radio, but the 12 Mbit/s backhaul limited
+end-to-end delivery.
+Cisco • Channel separation in the 2.4 GHz band
+
+
+
+
+Koushik / CNNP Skill 20                                                          5/5
+

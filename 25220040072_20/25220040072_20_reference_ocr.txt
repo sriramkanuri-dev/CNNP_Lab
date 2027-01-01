@@ -1,0 +1,108 @@
+Koushik | Skill 20 # python3 skill20.py Koushik 1
+
+Skill 20 | Koushik | Step 01 | Offline Python lab
+AP A and AP B overlap weight 5
+
+AP A and AP C overlap weight 2
+
+AP B and AP C overlap weight 4
+
+AP B and AP D overlap weight 3
+
+AP C and AP D overlap weight 5
+
+AP A and AP D overlap weight 2
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 2
+
+Skill 20 | Koushik | Step 02 | Offline Python lab
+Channels ABCD: (1, 1, 1, 1)
+
+Conflicts: AB, AC, BC, BD, CD, AD
+
+Total cost = 21
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 3
+
+Skill 20 | Koushik | Step 03 | Offline Python lab
+Plans tested: 81
+
+Best (A,B,C,D) = (1, 6, 1, 11)
+
+Reuse: ['AC'] cost 2
+
+Equally good plans: 12
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 4
+Skill 20 | Koushik | Step 04 | Offline Python lab
+(1, 1, 1, 1) pairs 6 cost 21
+
+(1, 6, 1, 6) pairs 2 cost 5
+
+(1, 6, 1, 11) pairs 1 cost 2
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 5
+
+Skill 20 | Koushik | Step 05 | Offline Python lab
+Client 1 12 Mbps 980.00 us per packet
+
+Client 2 36 Mbps 446.67 us per packet
+
+Client 3 54 Mbps 357.78 us per packet
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 6
+
+Skill 20 | Koushik | Step 06 | Offline Python lab
+Client 1: airtime 54.92% payload 5.38 Mbps
+
+Client 2: airtime 25.03% payload 5.38 Mbps
+
+Client 3: airtime 20.05% payload 5.38 Mbps
+Combined rate = 16.14 Mbps
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 7
+
+Skill 20 | Koushik | Step 07 | Offline Python lab
+Client 1: airtime 33.33% payload 3.27 Mbps
+
+Client 2: airtime 33.33% payload 7.16 Mbps
+
+Client 3: airtime 33.33% payload 8.94 Mbps
+Combined rate = 19.37 Mbps
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 8
+
+Skill 20 | Koushik | Step 08 | Offline Python lab
+Policy Airtime index Rate index
+
+Packets 0.8241 1.0000
+
+Time 1.0000 0.8812
+
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 9
+
+Skill 20 | Koushik | Step 09 | Offline Python lab
+Backhaul 12 Mbps’ delivered 12.00 Mbps’ limit: backhaul
+Backhaul 16 Mbps’ delivered 16.00 Mbps limit: backhaul
+Backhaul 24 Mbps’ delivered 19.37 Mbps limit: radio
+Backhaul 40 Mbps’ delivered 19.37 Mbps’ limit: radio
+Koushik | Skill 20 # fj
+Koushik | Skill 20 # python3 skill20.py Koushik 10
+Skill 20 | Koushik | Step 10 | Offline Python lab
+Client 1 2.023 Mbps
+
+Client 2 4.437 Mbps
+
+Client 3 5.540 Mbps
+
+Total 12.000 Mbps budget 12 Mbps
+
+Koushik | Skill 20 # fj
