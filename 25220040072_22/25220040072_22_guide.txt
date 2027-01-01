@@ -1,0 +1,131 @@
+                                 CNNP- Skill 22
+                                         Koushik
+
+FILTERING, TOKEN BUCKET, AND TUNNEL OVERHEAD – Test an
+ordered filter on synthetic records, measure rate limiting and diagnose
+packet-size failures in a tunnel model.
+Python 3 simulation • Open the folder containing skill22.py to run each step.
+
+STAGE 1 — Define a local packet policy
+Create three ordered rules for synthetic packet records. Permit the DNS test and the
+selected application service. Deny the remaining traffic.
+python3 skill22.py Koushik 1
+
+
+
+
+STAGE 2 — Check first-match behaviour
+Apply the rules in order. Stop at the first match and record which rule made the
+decision. No packets are transmitted.
+python3 skill22.py Koushik 2
+
+
+
+
+Observation — Protocol and destination port are both checked. The UDP rule for
+port 53 does not permit TCP on that port.
+
+
+
+Koushik / CNNP Skill 22                                                            1/5
+STAGE 3 — Inject an ordering fault
+Move the catch-all rule ahead of the application permit. Repeat the same four
+records and find the newly rejected service.
+python3 skill22.py Koushik 3
+
+
+
+
+STAGE 4 — Repair the order
+Place the specific permits above the default deny. Compare the failed and repaired
+decisions on the same application record.
+python3 skill22.py Koushik 4
+
+
+
+
+Observation — A valid application rule can be unreachable when an earlier rule
+already matches the record.
+
+
+
+
+Koushik / CNNP Skill 22                                                         2/5
+STAGE 5 — Set the token budget
+Start with a full bucket. Add tokens for elapsed time, cap the balance at capacity
+and charge one token per admitted byte. Reject excess packets immediately.
+python3 skill22.py Koushik 5
+
+
+
+
+STAGE 6 — Replay a packet burst
+Process the seven arrivals in timestamp order. Compare the balance before and
+after each decision. A dropped packet consumes no tokens.
+python3 skill22.py Koushik 6
+
+
+
+
+Observation — The policer has no waiting queue. A shaper could instead delay
+excess packets until enough tokens accrue.
+
+
+
+
+Koushik / CNNP Skill 22                                                          3/5
+STAGE 7 — Vary burst capacity
+Keep the refill rate constant and rerun the same trace. Compare accepted packet
+counts and useful bytes for each initial bucket size.
+python3 skill22.py Koushik 7
+
+
+
+
+STAGE 8 — Calculate the tunnel MTU
+Model an outer IPv4 header, UDP, an 8-byte tunnel header and an inner Ethernet
+header. Subtract them from the underlay IP MTU. Assume no VLAN tags or IP
+options.
+python3 skill22.py Koushik 8
+
+
+
+
+Observation — The additional 40 bytes are the inner IPv4 and TCP headers. This
+calculation excludes Ethernet preambles and the outer link header.
+
+Admitted traffic by bucket capacity
+1,000 bytes                                                                   2,900
+1,500 bytes                                                                   3,600
+3,000 bytes                                                                   5,200
+
+
+
+
+Koushik / CNNP Skill 22                                                           4/5
+STAGE 9 — Test the size boundary
+Assume fragmentation is disabled. Try an inner IP packet exactly at the limit, one
+byte above it and a full-size packet. Compare with a denied flow.
+python3 skill22.py Koushik 9
+
+
+
+
+STAGE 10 — Retest each repair
+Separate policy, burst and MTU faults. Check rule order, give the burst a larger
+allowance and use the computed inner MTU for the final size test.
+python3 skill22.py Koushik 10
+
+
+
+
+RESULT — The 1,500-byte bucket admitted 5 of seven records. The 50-byte
+tunnel overhead left 1430 bytes for the inner IP packet. One more byte exceeded
+the path limit even when the service was permitted.
+IETF RFC 7348 • VXLAN frame format
+
+
+
+
+Koushik / CNNP Skill 22                                                            5/5
+

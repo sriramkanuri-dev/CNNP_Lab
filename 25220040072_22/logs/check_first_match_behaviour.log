@@ -1,0 +1,3 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_22/25220040072_22.py', '2']
+25220040072_22 | Stage 02
+[(('udp', 53), (0, True)), (('tcp', 8443), (1, True)), (('tcp', 53), (2, False)), (('udp', 123), (2, False))]

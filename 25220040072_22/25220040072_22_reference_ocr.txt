@@ -1,0 +1,111 @@
+Koushik | Skill 22 # python3 skill22.py Koushik 1
+
+Skill 22 | Koushik | Step 01 | Offline Python lab
+Rule 1: UDP destination 53 allow
+
+Rule 2: TCP destination 8443 allow
+
+Rule 3: * destination any deny
+
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 2
+
+Skill 22 | Koushik | Step 02 | Offline Python lab
+UDP 53. match rule 1 allow
+
+TCP 8443 match rule 2 allow
+
+TCP 53. match rule 3 deny
+
+UDP 123 match rule 3 deny
+
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 3
+
+Skill 22 | Koushik | Step 03 | Offline Python lab
+UDP 53. match rule 1 allow
+
+TCP 8443 match rule 2 deny
+
+TCP 53. match rule 2. deny
+
+UDP 123 match rule 2. deny
+
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 4
+Skill 22 | Koushik | Step 04 | Offline Python lab
+Service TCP/8443
+
+Before: (2, ‘deny')
+
+After: (2, 'allow')
+
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 5
+
+Skill 22 | Koushik | Step 05 | Offline Python lab
+Refill rate 3000 bytes/s
+
+Capacity 1500 bytes initial balance 1500
+
+In 50 ms the bucket earns 150 tokens
+
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 6
+Skill 22 | Koushik | Step 06 | Offline Python lab
+Time ms Bytes Before Action After
+10) 900 1500 pass 600
+
+50 700 750 pass 50
+
+100 800 200 drop 200
+
+200 400 500 pass 100
+
+350 800 550 drop 550
+
+700 900 1500 pass 600
+
+900 700 1200 pass 500
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 7
+
+Skill 22 | Koushik | Step 07 | Offline Python lab
+1000 bytes accepted 4/7 admitted 2900 bytes
+
+1500 bytes accepted 5/7 admitted 3600 bytes
+
+3000 bytes accepted 7/7 admitted 5200 bytes
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 8
+
+Skill 22 | Koushik | Step 08 | Offline Python lab
+Underlay IP MTU 1480 bytes
+
+Added headers 20 + 8 + 8 + 14 = 50 bytes
+
+Inner IP MTU 1430 bytes
+
+Inner TCP payload limit 1390 bytes
+
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 9
+
+Skill 22 | Koushik | Step 09 | Offline Python lab
+TCP 8443 inner 1430 outer 1480 fits
+
+TCP 8443 inner 1431 outer 1481 too large
+
+TCP 8443 inner 1500 outer 1550 too large
+
+UDP 123 inner 100 outer 150 policy deny
+Koushik | Skill 22 # fj
+Koushik | Skill 22 # python3 skill22.py Koushik 10
+Skill 22 | Koushik | Step 10 | Offline Python lab
+Service decision: allow
+
+Admitted bytes: 3600 -> 5200
+
+Adjusted inner size 1430: fits
+
+Koushik | Skill 22 # fj
