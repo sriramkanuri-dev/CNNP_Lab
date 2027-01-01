@@ -1,0 +1,66 @@
+                                  CNNP- Skill 5
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+Socket Walkthrough, Backlog and HTTP Framing - Examine socket communication
+and connection backlogs, implement HTTP message framing, and investigate
+framing-related errors.
+
+STAGE 1 - Open the socket
+
+Bind to 127.0.0.1 on an available port. Set listen backlog to three. Connect three clients
+before calling accept.
+
+STAGE 2 - Perform the experiment
+
+Send a POST header declaring five bytes, followed by a split body. Close the write half.
+Read until the blank line and then request exactly five bytes. Repeat for shorter bodies.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 5
+ Live localhost TCP, backlog 3
+
+
+
+
+The program writes 05.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                   Skill 05   /   1 of 2
+                                 CNNP- Skill 5
+       Koushik   /   Computer Networks and Network Programming     /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Live localhost TCP, backlog 3
+
+ declared 5 received 5 OK
+ declared 5 received 2 truncated
+ declared 5 received 1 truncated
+
+
+
+
+Result
+
+Only hello matched the declared length. The other two streams ended early. A receiver
+must treat premature EOF as truncation even when the headers are complete.
+
+STAGE 5 - Pending lab verification
+
+Delay accept and increase the number of simultaneous local clients. Record connection
+times and timeouts. Compare against a second backlog setting. The OS can adjust the
+effective queue capacity.
+
+
+
+
+Koushik                                                                Skill 05   /   2 of 2
+

@@ -1,0 +1,8 @@
+                                  CNNP- Skill 5
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+Socket Walkthrough, Backlog and HTTP Framing - Examine socket communication
+and connection backlogs, implement HTTP message framing, and investigate
+framing-related errors.
+

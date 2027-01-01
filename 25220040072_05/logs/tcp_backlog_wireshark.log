@@ -1,0 +1,7 @@
+capture=backlog.pcap
+filter=tcp
+matching_packets=40
+first_frame=1
+ ** (wireshark:79729) 13:03:15.718085 [GUI WARNING] -- SoftwareUpdate: PackageKit: The name is not activatable
+Focused window {"id": 48, "title": "backlog.pcap", "app_id": "org.wireshark.Wireshark", "pid": 79729, "workspace_id": 7, "is_focused": true, "is_floating": false, "is_urgent": false, "layout": {"pos_in_scrolling_layout": [2, 1], "tile_size": [1334.0, 694.0], "window_size": [1334, 694], "tile_pos_in_workspace_view": [16.0, 58.0], "window_offset_in_tile": [0.0, 0.0]}, "focus_timestamp": {"secs": 9640, "nanos": 804727495}}
+Captured actual compositor screenshot: /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_05/screenshots/tcp_backlog_wireshark.png

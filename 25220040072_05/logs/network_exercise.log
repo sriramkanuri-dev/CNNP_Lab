@@ -1,0 +1,39 @@
+Command: ['sudo', '--', '/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/live.py', '5', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_05/logs']
+Pending Linux lab verification
+$ ip netns add cnnp-8725f2d5-local
+
+$ ip netns exec cnnp-8725f2d5-local ip link set lo up
+
+$ ip netns exec cnnp-8725f2d5-local python3 -c import socket,time
+for backlog in (1,3):
+ s=socket.socket(); s.bind(('127.0.0.1',0)); s.listen(backlog); clients=[]
+ for i in range(8):
+  c=socket.socket(); c.settimeout(.15); t=time.monotonic()
+  try: c.connect(s.getsockname()); clients.append(c); print(backlog,i,'connected',time.monotonic()-t)
+  except TimeoutError: print(backlog,i,'timeout',time.monotonic()-t); c.close()
+ for c in clients: c.close()
+ s.close()
+
+1 0 connected 0.00011437799912528135
+1 1 connected 4.7419000111403875e-05
+1 2 timeout 0.1502319230003195
+1 3 timeout 0.1502717780003877
+1 4 timeout 0.15028019999954267
+1 5 timeout 0.15024120999987645
+1 6 timeout 0.15027194499998586
+1 7 timeout 0.1502887369988457
+3 0 connected 8.732799869903829e-05
+3 1 connected 6.18760004726937e-05
+3 2 connected 6.462500095949508e-05
+3 3 connected 5.59899999643676e-05
+3 4 timeout 0.15024246999928437
+3 5 timeout 0.15025080899977183
+3 6 timeout 0.15025681199949759
+3 7 timeout 0.15027395199831517
+
+STAGE COMPLETED
+
+$ ip netns pids cnnp-8725f2d5-local
+
+$ ip netns del cnnp-8725f2d5-local
+
