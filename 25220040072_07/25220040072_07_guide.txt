@@ -1,0 +1,67 @@
+                                  CNNP- Skill 7
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+I/O MODEL COMPARISON AND MEMORY BUDGET ANALYSIS – Compare
+four server I/O models under a common workload and evaluate their performance
+using memory consumption and other relevant metrics.
+
+STAGE 1 - Prepare identical clients
+
+Preconnect eight clients. Each sends 1024 bytes and closes its write half. Run serial
+blocking, one thread per client, a selector loop and asyncio.
+
+STAGE 2 - Perform the experiment
+
+Time server dispatch through echo completion. Trace Python allocations during the timed
+phase. Read each reply to EOF and compare its bytes to the original payload.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 7
+ Live local echo benchmark, 8 connected clients x 1024 bytes
+
+
+
+
+The program writes 07.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                   Skill 07   /   1 of 2
+                                  CNNP- Skill 7
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+STAGE 4 - Observations
+
+Live local echo benchmark, 8 connected clients x 1024 bytes
+
+ serial 0.153 ms including setup, peak Python bytes 2114
+ thread per client 5.318 ms including setup, peak Python bytes 26026
+ selector 0.417 ms including setup, peak Python bytes 151305
+ asyncio 3.787 ms including setup, peak Python bytes 51020
+
+
+
+
+Result
+
+All four models returned 8192 bytes each across eight clients. Preloaded input favors
+serial processing. Peak traced allocations exclude native thread stacks and kernel buffers.
+
+STAGE 5 - Pending lab verification
+
+Use io_models_lab-1.zip for the Linux workload. Repeat at increasing concurrency and
+record RSS, request rate and tail latency. Estimate per-client memory from the change in
+RSS divided by the change in active clients.
+
+
+
+
+Koushik                                                                   Skill 07   /   2 of 2
+

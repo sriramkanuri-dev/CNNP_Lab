@@ -1,0 +1,27 @@
+Pending Linux lab verification
+Reconstructed Linux alternative to missing guide companion files.
+$ ip netns add cnnp-c9220490-io
+
+$ ip netns exec cnnp-c9220490-io ip link set lo up
+
+$ ip netns exec cnnp-c9220490-io python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/io_reconstruction.py 7
+model clients baseline_RSS_KiB peak_RSS_KiB requests_per_s client_p95_ms verified_bytes
+serial 8 22628 23300 17981.65 1.5735 8192
+serial 32 22756 23332 23379.54 4.4902 32768
+serial 64 22756 23344 23837.75 8.8422 65536
+serial estimated peak RSS slope KiB/active client 0.786
+thread 8 22884 23624 1371.94 5.3811 8192
+thread 32 22884 23976 4086.16 8.693 32768
+thread 64 22884 24064 4426.92 15.5896 65536
+thread estimated peak RSS slope KiB/active client 7.857
+selector 8 22884 23336 9979.69 2.4941 8192
+selector 32 22884 23356 14581.94 6.2607 32768
+selector 64 22884 23444 16147.17 8.5923 65536
+selector estimated peak RSS slope KiB/active client 1.929
+asyncio 8 22884 23768 3385.37 3.4173 8192
+asyncio 32 22884 23824 8655.22 5.748 32768
+asyncio 64 22884 23864 10469.3 10.9827 65536
+asyncio estimated peak RSS slope KiB/active client 1.714
+PASS: 12 workloads; server dispatch throughput, client send-to-EOF p95 and process peak RSS measured; RSS excludes kernel memory.
+
+STAGE COMPLETED

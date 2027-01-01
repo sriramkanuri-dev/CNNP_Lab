@@ -1,0 +1,5 @@
+Command: ['/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_07/25220040072_07.py', '7']
+('serial', 0.4206649991829181, 66626, 8192)
+('thread', 7.036581000647857, 257830, 8192)
+('selector', 0.6748600007995265, 69258, 8192)
+('asyncio', 1.6889110011106823, 21997, 8192)

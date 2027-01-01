@@ -1,0 +1,8 @@
+                                  CNNP- Skill 7
+       Koushik    /   Computer Networks and Network Programming       /   25CS2208E
+
+
+I/O MODEL COMPARISON AND MEMORY BUDGET ANALYSIS – Compare
+four server I/O models under a common workload and evaluate their performance
+using memory consumption and other relevant metrics.
+
