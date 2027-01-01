@@ -1,0 +1,107 @@
+Koushik | Skill 23 # python3 skill23.py Koushik 1
+
+Skill 23 | Koushik | Step 01 | Offline Python lab
+Random seed 203 packets 200
+
+Base path delay 55 ms
+
+First eight delays (ms): [75, 70, 74, 61, 55, 74, 63, 74]
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 2
+
+Skill 23 | Koushik | Step 02 | Offline Python lab
+P50 delay 66 ms allowance 11 ms
+
+P90 «delay 75 ms allowance 20 ms
+
+P95 delay 95 ms allowance 40 ms
+
+P99 delay 122 ms allowance 67 ms
+
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 3
+Skill 23. | Koushik | Step 03 | Offline Python lab
+Buffer ms Deadline ms Late packets
+
+10 65 101
+
+20 75 16
+
+30 85 14
+
+40 95 10
+
+50 105 6
+
+60 115 4
+
+80 135 10)
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 4
+Skill 23 | Koushik | Step 04 | Offline Python lab
+Buffer 10 ms total 95 ms late loss 50.5%
+Buffer 50 ms total 135 ms late loss 3.0%
+Buffer 160 ms total 245 ms late loss 0.0%
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 5
+
+Skill 23 | Koushik | Step 05 | Offline Python lab
+Buffer 10 ms delay penalty 2.28 loss penalty 63.46
+Buffer 30 ms delay penalty 2.76 loss penalty 20.72
+Buffer 60 ms delay penalty 3.48 loss penalty 7.01
+Buffer 120 ms delay penalty 7.97 loss penalty 0.00
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 6
+Skill 23 | Koushik | Step 06 | Offline Python lab
+Buffer ms Delay ms Loss % R MOS
+10 95 50.5 27.46 1.507
+20 105 8.0 67.72 3.488
+30 115 7.0 69.72 3.584
+40 125 5.0 74.42 3.797
+50 135 3.0 79.82 4.017
+60 145 2.0 82.71 4.122
+80 165 0.0 89.24 4.320
+120 205 0.0 85.23 4.205
+160 245 0.0 79.87 4.019
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 7
+
+Skill 23 | Koushik | Step 07 | Offline Python lab
+Selected buffer 80 ms
+
+Total delay 165 ms late packets 0
+
+R = 89.24 MOS = 4.320
+
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 8
+
+Skill 23 | Koushik | Step 08 | Offline Python lab
+Payload 160 bytes rate 50 packets/s
+
+IP rate 80.0 kbit/s
+
+Ethernet occupancy 95.2 kbit/s
+
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 9
+Skill 23 | Koushik | Step 09 | Offline Python lab
+Interval Payload Packets/s Wire kbit/s
+
+10 ms 80 100.00 126.40
+
+20 ms 160 50.00 95.20
+
+30 ms 240 33.33 84.80
+
+40 ms 320 25.00 79.60
+Koushik | Skill 23 # fj
+Koushik | Skill 23 # python3 skill23.py Koushik 10
+Skill 23 | Koushik | Step 10 | Offline Python lab
+Calls 16 stream rate 95.20 kbit/s
+
+Each direction 1523.20 kbit/s
+
+With headroom 1827.84 kbit/s per direction
+
+Koushik | Skill 23 # fj

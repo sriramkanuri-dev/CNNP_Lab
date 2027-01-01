@@ -1,0 +1,137 @@
+                                 CNNP- Skill 23
+                                         Koushik
+
+PLAYOUT BUFFER, E-MODEL, AND MEDIA BANDWIDTH – Choose a
+playout delay for a synthetic voice trace, estimate conversational quality and
+calculate the bandwidth required by a call.
+Python 3 simulation • Open the folder containing skill23.py to run each step.
+
+STAGE 1 — Build a voice trace
+Generate 200 one-way network delays for 20 ms voice packets. Add a larger delay
+to every twelfth packet. All packets arrive, but some may miss playout.
+python3 skill23.py Koushik 1
+
+
+
+
+STAGE 2 — Find the latency tail
+Sort the one-way delays. For percentile p use the first rank at or above p times the
+packet count. Subtract the base delay to get the required buffer allowance.
+python3 skill23.py Koushik 2
+
+
+
+
+Observation — A playout deadline near the median leaves many packets late. A
+longer buffer trades extra conversation delay for fewer missed packets.
+
+
+
+Koushik / CNNP Skill 23                                                           1/5
+STAGE 3 — Count missed deadlines
+Play each packet at its send time plus the base path delay and the buffer. Count
+only arrivals strictly after the deadline as late.
+python3 skill23.py Koushik 3
+
+
+
+
+STAGE 4 — Estimate mouth-to-ear delay
+Add 20 ms packetization and 10 ms processing to each playout deadline. Compare
+three possible buffer settings.
+python3 skill23.py Koushik 4
+
+
+
+
+Observation — The long buffer removes late loss in this trace but increases
+interaction delay. The quality calculation accounts for both effects.
+
+Packets arriving after the deadline
+Buffer 10 ms                                                                       101
+Buffer 20 ms                                                                        16
+Buffer 40 ms                                                                        10
+Buffer 60 ms                                                                         4
+
+
+
+
+Koushik / CNNP Skill 23                                                            2/5
+STAGE 5 — Estimate the impairment penalties
+Use a simplified narrowband E-model for G.711 with loss concealment. For delay
+d in ms, use 0.024d + 0.11 max(0, d − 177.3). Model random loss p in percent as
+95p / (p + 25.1).
+python3 skill23.py Koushik 5
+
+
+
+
+STAGE 6 — Compare predicted quality
+Subtract both penalties from 93.2 to obtain the R rating. Convert R to a predicted
+mean opinion score (MOS). This is a planning estimate, not a listener survey.
+python3 skill23.py Koushik 6
+
+
+
+
+Observation — The estimate treats late arrivals as random losses. It does not
+measure the effect of burst patterns or a specific handset.
+
+
+
+
+Koushik / CNNP Skill 23                                                          3/5
+STAGE 7 — Choose a playout setting
+Compare unrounded MOS estimates across the tested settings. If two scores tie,
+keep the smaller buffer.
+python3 skill23.py Koushik 7
+
+
+
+
+STAGE 8 — Calculate one-way bandwidth
+Use G.711 at 64 kbit/s. Add 12 bytes RTP, 8 UDP and 20 IPv4. Count another 38
+bytes of Ethernet header, FCS, preamble and interframe gap per packet.
+python3 skill23.py Koushik 8
+
+
+
+
+Observation — This example assumes continuous speech, one RTP stream per
+direction and no VLAN tag, encryption or signalling traffic.
+
+One-way bandwidth in kbit/s
+Audio only                                                                       64.0
+With IP headers                                                                  80.0
+On the wire                                                                      95.2
+
+
+
+
+Koushik / CNNP Skill 23                                                          4/5
+STAGE 9 — Compare packetization intervals
+Keep the codec rate fixed. Longer intervals amortize header costs but increase the
+time needed to collect each payload.
+python3 skill23.py Koushik 9
+
+
+
+
+STAGE 10 — Size a full-duplex link
+Multiply the 20 ms stream rate by the call count and add 20% headroom in each
+direction. Keep the two directions separate for link sizing.
+python3 skill23.py Koushik 10
+
+
+
+
+RESULT — An 80 ms buffer gave the highest predicted MOS of 4.320 among
+these choices. At 20 ms packetization, 16 calls require about 1.828 Mbit/s in each
+direction including headroom.
+ITU-T G.107 • The E-model
+
+
+
+
+Koushik / CNNP Skill 23                                                         5/5
+
