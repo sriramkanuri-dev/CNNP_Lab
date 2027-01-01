@@ -1,0 +1,7 @@
+capture=tcp.pcap
+filter=tcp.len > 0
+matching_packets=3
+first_frame=4
+ ** (wireshark:82081) 13:39:55.028814 [GUI WARNING] -- SoftwareUpdate: PackageKit: The name is not activatable
+Focused window {"id": 59, "title": "tcp.pcap", "app_id": "org.wireshark.Wireshark", "pid": 82081, "workspace_id": 7, "is_focused": true, "is_floating": false, "is_urgent": false, "layout": {"pos_in_scrolling_layout": [2, 1], "tile_size": [1334.0, 694.0], "window_size": [1334, 694], "tile_pos_in_workspace_view": [16.0, 58.0], "window_offset_in_tile": [0.0, 0.0]}, "focus_timestamp": {"secs": 11840, "nanos": 245774101}}
+Captured actual compositor screenshot: /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_09/screenshots/tcp_sequence_reassembly_wireshark.png

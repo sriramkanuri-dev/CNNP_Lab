@@ -1,0 +1,47 @@
+Pending Linux lab verification
+Reconstructed Linux alternative to missing guide companion files.
+$ ip netns add cnnp-76628d48-tun
+
+$ ip netns exec cnnp-76628d48-tun ip link set lo up
+
+$ ip netns exec cnnp-76628d48-tun ip tuntap add dev tun0 mode tun
+
+$ ip netns exec cnnp-76628d48-tun ip addr add 10.9.0.1/24 dev tun0
+
+$ ip netns exec cnnp-76628d48-tun ip link set tun0 up
+
+$ ip netns exec cnnp-76628d48-tun python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tun_reconstruction.py 9
+TUN device attached; peer ISN=100
+TX seq 100 ack 0 flags 0x2 payload 
+RX seq 2181038150 ack 101 flags 0x12 payload_bytes 0
+TX seq 101 ack 2181038151 flags 0x10 payload 
+ESTABLISHED: SYN consumes one sequence number; ACK consumes zero
+TX seq 104 ack 2181038151 flags 0x18 payload 444546
+RX seq 2181038151 ack 101 flags 0x10 payload_bytes 0
+TX seq 101 ack 2181038151 flags 0x18 payload 414243
+RX seq 2181038151 ack 107 flags 0x10 payload_bytes 0
+TX seq 104 ack 2181038151 flags 0x18 payload 444546
+RX seq 2181038151 ack 107 flags 0x10 payload_bytes 0
+TX seq 107 ack 2181038151 flags 0x11 payload 
+RX seq 2181038151 ack 108 flags 0x11 payload_bytes 0
+TX seq 108 ack 2181038152 flags 0x10 payload 
+Closed: FIN consumed one sequence number
+PASS: gap ACK, contiguous release, duplicate ACK and FIN transitions
+
+$ tshark -r /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_09/logs/tcp.pcap -Y tcp -T fields -e tcp.seq_raw -e tcp.ack_raw -e tcp.flags -e tcp.len
+Running as user "root" and group "root". This could be dangerous.
+100	0	0x0002	0
+2181038150	101	0x0012	0
+101	2181038151	0x0010	0
+104	2181038151	0x0018	3
+2181038151	101	0x0010	0
+101	2181038151	0x0018	3
+2181038151	107	0x0010	0
+104	2181038151	0x0018	3
+2181038151	107	0x0010	0
+107	2181038151	0x0011	0
+2181038151	108	0x0011	0
+108	2181038152	0x0010	0
+
+Reconstructed TUN user peer + Linux kernel receiver verified actual application delivery ['414243444546']
+STAGE COMPLETED

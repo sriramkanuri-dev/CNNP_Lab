@@ -1,0 +1,6 @@
+LISTEN -> SYN_RECEIVED -> ESTABLISHED
+(104, b'DEF', 101, b'')
+(101, b'ABC', 107, b'ABCDEF')
+(104, b'DEF', 107, b'ABCDEF')
+FIN -> CLOSE_WAIT -> LAST_ACK -> CLOSED
+validated: cumulative ACK

@@ -1,0 +1,68 @@
+                                 CNNP- Skill 9
+       Koushik   /   Computer Networks and Network Programming      /   25CS2208E
+
+
+TCP STATE MACHINE, SEQUENCE NUMBERS, AND REASSEMBLER
+–Implement and analyze TCP connection states, sequence number handling, and
+out-of-order segment reassembly.
+
+STAGE 1 - Track the next expected byte
+
+Start with peer ISN 100. SYN consumes one sequence number. Set the next expected
+sequence to 101 and use a dictionary keyed by byte position.
+
+STAGE 2 - Perform the experiment
+
+Deliver DEF starting at 104 before ABC starting at 101. Release only contiguous bytes
+and discard bytes below the cumulative ACK. Replay DEF to test duplicates.
+
+STAGE 3 - Run the Python exercise
+
+Extract the ZIP and open PowerShell in the folder containing labs.py and aims.txt. Run
+the command below with Python 3.
+
+ PS> python labs.py 9
+ TCP receiver model, peer ISN 100
+
+
+
+
+The program writes 09.txt beside the script. Timings can vary on repeat runs.
+
+
+
+
+Koushik                                                                 Skill 09   /   1 of 2
+                                CNNP- Skill 9
+      Koushik   /   Computer Networks and Network Programming    /   25CS2208E
+
+
+STAGE 4 - Observations
+
+TCP receiver model, peer ISN 100
+
+ LISTEN -> SYN_RECEIVED -> ESTABLISHED
+ 104 DEF ACK 101 delivered
+ 101 ABC ACK 107 delivered ABCDEF
+ 104 DEF ACK 107 delivered ABCDEF
+ FIN -> CLOSE_WAIT -> LAST_ACK -> CLOSED
+
+
+
+
+Result
+
+The gap kept ACK at 101. Filling it released ABCDEF exactly once and advanced ACK
+to 107. The close sequence shown is for the passive closer.
+
+STAGE 5 - Pending lab verification
+
+Use the Week 09 tun0 setup. Trace SYN, SYN-ACK and ACK. Verify sequence
+increments for payload, SYN and FIN separately. Compare the duplicate segment with the
+delivered application stream.
+
+
+
+
+Koushik                                                              Skill 09   /   2 of 2
+
