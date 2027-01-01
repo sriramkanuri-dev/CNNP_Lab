@@ -1,0 +1,21 @@
+endpoints
+$ ip netns add cnnp-8398959e-a
+
+$ ip netns exec cnnp-8398959e-a ip link set lo up
+
+$ ip netns add cnnp-8398959e-b
+
+$ ip netns exec cnnp-8398959e-b ip link set lo up
+
+$ ip link add veth-a netns cnnp-8398959e-a type veth peer name veth-b netns cnnp-8398959e-b
+
+$ ip netns exec cnnp-8398959e-a ip addr add 10.12.0.1/24 dev veth-a
+
+$ ip netns exec cnnp-8398959e-a ip link set veth-a up
+
+$ ip netns exec cnnp-8398959e-b ip addr add 10.12.0.2/24 dev veth-b
+
+$ ip netns exec cnnp-8398959e-b ip link set veth-b up
+
+OpenSSL 3.5.10 1 Dec 2026
+STAGE COMPLETED

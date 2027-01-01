@@ -1,0 +1,161 @@
+Command: ['sudo', '--', '/usr/bin/python3', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/live.py', '12', '/home/sriramkanuri/Downloads/CNNP_All_24_Experiments/25220040072_12/logs']
+endpoints
+$ ip netns add cnnp-8398959e-a
+
+$ ip netns exec cnnp-8398959e-a ip link set lo up
+
+$ ip netns add cnnp-8398959e-b
+
+$ ip netns exec cnnp-8398959e-b ip link set lo up
+
+$ ip link add veth-a netns cnnp-8398959e-a type veth peer name veth-b netns cnnp-8398959e-b
+
+$ ip netns exec cnnp-8398959e-a ip addr add 10.12.0.1/24 dev veth-a
+
+$ ip netns exec cnnp-8398959e-a ip link set veth-a up
+
+$ ip netns exec cnnp-8398959e-b ip addr add 10.12.0.2/24 dev veth-b
+
+$ ip netns exec cnnp-8398959e-b ip link set veth-b up
+
+OpenSSL 3.5.10 1 Dec 2026
+STAGE COMPLETED
+
+delay
+$ ip netns exec cnnp-8398959e-a ethtool -K veth-a tso off gso off gro off
+
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms
+
+$ ip netns exec cnnp-8398959e-b ethtool -K veth-b tso off gso off gro off
+
+$ ip netns exec cnnp-8398959e-b tc qdisc replace dev veth-b root netem delay 15ms
+
+$ ip netns exec cnnp-8398959e-a sysctl -n net.ipv4.tcp_available_congestion_control
+reno cubic
+
+STAGE COMPLETED
+
+RTT
+$ ip netns exec cnnp-8398959e-a ping -n -c 1 -W 2 10.12.0.2
+PING 10.12.0.2 (10.12.0.2) 56(84) bytes of data.
+64 bytes from 10.12.0.2: icmp_seq=1 ttl=64 time=60.2 ms
+
+--- 10.12.0.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 60.189/60.189/60.189/0.000 ms
+
+$ ip netns exec cnnp-8398959e-a ping -n -c 12 -i .1 10.12.0.2
+PING 10.12.0.2 (10.12.0.2) 56(84) bytes of data.
+64 bytes from 10.12.0.2: icmp_seq=1 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=2 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=3 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=4 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=5 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=6 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=7 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=8 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=9 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=10 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=11 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=12 ttl=64 time=30.1 ms
+
+--- 10.12.0.2 ping statistics ---
+12 packets transmitted, 12 received, 0% packet loss, time 1102ms
+rtt min/avg/max/mdev = 30.065/30.087/30.114/0.013 ms
+
+STAGE COMPLETED
+
+certificate
+$ openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=cnnp.test -addext subjectAltName=DNS:cnnp.test -keyout /tmp/cnnp-8398959ens1_yddc/key.pem -out /tmp/cnnp-8398959ens1_yddc/cert.pem
+.....+.........+.....+++++++++++++++++++++++++++++++++++++++*....+.......+.....+.......+.........+.....+......+...+++++++++++++++++++++++++++++++++++++++*..+...............+............+.......+..............+....+..+..................+.+.....+.+..................+...+...+..............+............+...+.+......+...+...+..+.............+..+.+............+..+.+.....+.........+...+...+.+..................+.....+...+.............+......+......+...+..+..........+...+........................++++++
+.+++++++++++++++++++++++++++++++++++++++*.....+..+...+....+++++++++++++++++++++++++++++++++++++++*..............+..++++++
+-----
+
+$ openssl verify -CAfile /tmp/cnnp-8398959ens1_yddc/cert.pem -verify_hostname cnnp.test /tmp/cnnp-8398959ens1_yddc/cert.pem
+/tmp/cnnp-8398959ens1_yddc/cert.pem: OK
+
+STAGE COMPLETED
+
+TLS stream
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms
+
+$ ip netns exec cnnp-8398959e-a python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tls_peer.py client /tmp/cnnp-8398959ens1_yddc/cert.pem /tmp/cnnp-8398959ens1_yddc/key.pem 65536
+{"mss": 1448, "version": "TLSv1.3", "cipher": ["TLS_AES_256_GCM_SHA384", "TLSv1.3", 256]}
+
+{'bytes': 65536, 'mbps': 8.671440848308466, 'version': 'TLSv1.3', 'cipher': ['TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256]}
+$ ip netns exec cnnp-8398959e-a tc -s qdisc show dev veth-a
+qdisc netem 800b: root refcnt 3 limit 1000 delay 15ms seed 6628335431829406136
+ Sent 72479 bytes 72 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 66b 1p requeues 0
+  delayed 50 dropped 0 corrupted 0 duplicated 0 reordered 0 ecn_marked 0
+
+STAGE COMPLETED
+
+Mathis
+0.001 14.85386571834228
+0.005 6.642850694973416
+0.01 4.697204772825473
+0.02 3.321425347486708
+STAGE COMPLETED
+
+baseline
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms
+
+$ ip netns exec cnnp-8398959e-a python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tls_peer.py client /tmp/cnnp-8398959ens1_yddc/cert.pem /tmp/cnnp-8398959ens1_yddc/key.pem 6291456
+{"mss": 1448, "version": "TLSv1.3", "cipher": ["TLS_AES_256_GCM_SHA384", "TLSv1.3", 256]}
+
+{'bytes': 6291456, 'mbps': 181.28428510492458, 'version': 'TLSv1.3', 'cipher': ['TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256]}
+$ ip netns exec cnnp-8398959e-a tc -s qdisc show dev veth-a
+qdisc netem 800b: root refcnt 3 limit 1000 delay 15ms seed 6628335431829406136
+ Sent 6661758 bytes 4432 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 66b 1p requeues 0
+  delayed 284 dropped 0 corrupted 0 duplicated 0 reordered 0 ecn_marked 0
+
+STAGE COMPLETED
+
+1% loss
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms loss 1% seed 42
+
+$ ip netns exec cnnp-8398959e-a python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tls_peer.py client /tmp/cnnp-8398959ens1_yddc/cert.pem /tmp/cnnp-8398959ens1_yddc/key.pem 6291456
+{"mss": 1448, "version": "TLSv1.3", "cipher": ["TLS_AES_256_GCM_SHA384", "TLSv1.3", 256]}
+
+{'bytes': 6291456, 'mbps': 7.902417040127735, 'version': 'TLSv1.3', 'cipher': ['TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256]}
+$ ip netns exec cnnp-8398959e-a tc -s qdisc show dev veth-a
+qdisc netem 800b: root refcnt 3 limit 1000 delay 15ms loss 1% seed 42
+ Sent 13251107 bytes 8793 pkt (dropped 19, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  delayed 2573 dropped 19 corrupted 0 duplicated 0 reordered 0 ecn_marked 0
+
+STAGE COMPLETED
+
+2% loss
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms loss 2% seed 42
+
+$ ip netns exec cnnp-8398959e-a python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tls_peer.py client /tmp/cnnp-8398959ens1_yddc/cert.pem /tmp/cnnp-8398959ens1_yddc/key.pem 6291456
+{"mss": 1448, "version": "TLSv1.3", "cipher": ["TLS_AES_256_GCM_SHA384", "TLSv1.3", 256]}
+
+{'bytes': 6291456, 'mbps': 5.227080417646788, 'version': 'TLSv1.3', 'cipher': ['TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256]}
+$ ip netns exec cnnp-8398959e-a tc -s qdisc show dev veth-a
+qdisc netem 800b: root refcnt 3 limit 1000 delay 15ms loss 2% seed 42
+ Sent 19840390 bytes 13153 pkt (dropped 57, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  delayed 4893 dropped 57 corrupted 0 duplicated 0 reordered 0 ecn_marked 0
+
+STAGE COMPLETED
+
+compare
+0.001 14.85386571834228
+0.005 6.642850694973416
+0.01 4.697204772825473
+0.02 3.321425347486708
+{0: 181.28428510492458, 1: 7.902417040127735, 2: 5.227080417646788}
+STAGE COMPLETED
+
+$ ip netns pids cnnp-8398959e-b
+
+$ ip netns del cnnp-8398959e-b
+
+$ ip netns pids cnnp-8398959e-a
+
+$ ip netns del cnnp-8398959e-a
+

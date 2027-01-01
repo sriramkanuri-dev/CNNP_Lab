@@ -1,0 +1,29 @@
+RTT
+$ ip netns exec cnnp-8398959e-a ping -n -c 1 -W 2 10.12.0.2
+PING 10.12.0.2 (10.12.0.2) 56(84) bytes of data.
+64 bytes from 10.12.0.2: icmp_seq=1 ttl=64 time=60.2 ms
+
+--- 10.12.0.2 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 60.189/60.189/60.189/0.000 ms
+
+$ ip netns exec cnnp-8398959e-a ping -n -c 12 -i .1 10.12.0.2
+PING 10.12.0.2 (10.12.0.2) 56(84) bytes of data.
+64 bytes from 10.12.0.2: icmp_seq=1 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=2 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=3 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=4 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=5 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=6 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=7 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=8 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=9 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=10 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=11 ttl=64 time=30.1 ms
+64 bytes from 10.12.0.2: icmp_seq=12 ttl=64 time=30.1 ms
+
+--- 10.12.0.2 ping statistics ---
+12 packets transmitted, 12 received, 0% packet loss, time 1102ms
+rtt min/avg/max/mdev = 30.065/30.087/30.114/0.013 ms
+
+STAGE COMPLETED

@@ -1,0 +1,14 @@
+2% loss
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms loss 2% seed 42
+
+$ ip netns exec cnnp-8398959e-a python3 /home/sriramkanuri/Downloads/CNNP_All_24_Experiments/tls_peer.py client /tmp/cnnp-8398959ens1_yddc/cert.pem /tmp/cnnp-8398959ens1_yddc/key.pem 6291456
+{"mss": 1448, "version": "TLSv1.3", "cipher": ["TLS_AES_256_GCM_SHA384", "TLSv1.3", 256]}
+
+{'bytes': 6291456, 'mbps': 5.227080417646788, 'version': 'TLSv1.3', 'cipher': ['TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256]}
+$ ip netns exec cnnp-8398959e-a tc -s qdisc show dev veth-a
+qdisc netem 800b: root refcnt 3 limit 1000 delay 15ms loss 2% seed 42
+ Sent 19840390 bytes 13153 pkt (dropped 57, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  delayed 4893 dropped 57 corrupted 0 duplicated 0 reordered 0 ecn_marked 0
+
+STAGE COMPLETED

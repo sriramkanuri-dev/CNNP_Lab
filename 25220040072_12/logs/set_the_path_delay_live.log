@@ -1,0 +1,13 @@
+delay
+$ ip netns exec cnnp-8398959e-a ethtool -K veth-a tso off gso off gro off
+
+$ ip netns exec cnnp-8398959e-a tc qdisc replace dev veth-a root netem delay 15ms
+
+$ ip netns exec cnnp-8398959e-b ethtool -K veth-b tso off gso off gro off
+
+$ ip netns exec cnnp-8398959e-b tc qdisc replace dev veth-b root netem delay 15ms
+
+$ ip netns exec cnnp-8398959e-a sysctl -n net.ipv4.tcp_available_congestion_control
+reno cubic
+
+STAGE COMPLETED

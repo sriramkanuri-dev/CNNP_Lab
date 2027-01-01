@@ -1,0 +1,139 @@
+                                CNNP- Skill 12
+                                        Koushik
+
+MATHIS MODEL AND TLS – Compare a TCP Reno throughput estimate
+with measured TLS application data rates under controlled packet loss.
+Ubuntu on WSL 2 • Isolated virtual network • Run all stages with sudo bash run-lab.sh 12.
+
+STAGE 1 — Create isolated TCP endpoints
+Connect tx and rx with a virtual Ethernet pair. Use 10.12.0.1 and 10.12.0.2. Check
+the OpenSSL version used by Python. The first snapshot catches the receiver
+during startup. Stage 3 checks connectivity.
+python3 skill12.py 1
+
+
+
+
+STAGE 2 — Set the path delay
+Use Linux netem to delay each direction by 15 ms. Disable segment offloading on
+the virtual pair. Confirm that TCP Reno is available.
+python3 skill12.py 2
+
+
+
+
+Observation — The two queues add about 30 ms per round trip before host
+processing. No random loss is configured for the initial latency measurement.
+
+
+
+
+Koushik / CNNP Skill 12                                                                 1/5
+STAGE 3 — Measure the round-trip time
+Warm up the link, then send twelve ICMP probes. Use the average RTT in seconds
+when calculating the throughput estimate.
+python3 skill12.py 3
+
+
+
+
+STAGE 4 — Configure the TLS identity
+Generate a one-day certificate for cnnp.test inside the temporary lab. Verify the
+hostname and use that certificate as the trust anchor for the client.
+python3 skill12.py 4
+
+
+
+
+Observation — The client verifies the server name against the local certificate.
+The private key stays in temporary storage and is discarded when the lab closes.
+
+
+
+
+Koushik / CNNP Skill 12                                                             2/5
+STAGE 5 — Verify the encrypted stream
+Run a short TLS transfer with TCP Reno on the sending socket. Record the
+negotiated TLS version, cipher suite and effective maximum segment size (MSS).
+python3 skill12.py 5
+
+
+
+
+STAGE 6 — Predict throughput with the Mathis model
+Use 1.22 × 8 × MSS / (RTT × √p) in bit/s. Insert MSS in bytes, RTT in seconds and
+the configured loss probability p as a fraction. Divide by one million for Mbit/s.
+python3 skill12.py 6
+
+
+
+
+Observation — The socket reported an MSS of 1448 bytes. With the measured
+RTT of 30.270 ms, doubling the loss probability reduces the estimate by a factor of
+√2.
+
+Predicted throughput in Mbit/s
+0.1% loss                                                                    14.764
+0.5% loss                                                                     6.603
+1% loss                                                                       4.669
+2% loss                                                                       3.301
+
+
+
+
+Koushik / CNNP Skill 12                                                        3/5
+STAGE 7 — Measure the loss-free baseline
+Send 6 MiB through a verified TLS connection. Divide the received application
+bits by the receiver’s data-transfer time. Exclude the handshake.
+python3 skill12.py 7
+
+
+
+
+STAGE 8 — Set one percent loss
+Recreate the sender queue with 1% random loss and the original delay. Reset the
+counter before transferring the same 6 MiB payload.
+python3 skill12.py 8
+
+
+
+
+Observation — The queue dropped 26 packets in this trial. TCP recovered the
+missing data, so the application still received all 6,291,456 bytes.
+
+
+
+
+Koushik / CNNP Skill 12                                                         4/5
+STAGE 9 — Set two percent loss
+Increase forward loss to 2%. Keep the payload, delay, congestion-control algorithm
+and random seed fixed. Check the drop count and completion time.
+python3 skill12.py 9
+
+
+
+
+STAGE 10 — Compare prediction and measurement
+Use one transfer per setting. The formula is undefined at zero loss. Its steady-state
+assumptions and the configured loss probabilities only approximate these finite
+transfers.
+python3 skill12.py 10
+
+
+
+
+Measured and predicted rates in Mbit/s
+1% measured                                                                      5.954
+1% predicted                                                                     4.669
+2% measured                                                                      3.962
+2% predicted                                                                     3.301
+
+
+RESULT — At 1% and 2% configured loss, measured TLS goodput was 5.954
+and 3.962 Mbit/s. The model predicted 4.669 and 3.301 Mbit/s. Both showed lower
+throughput as loss increased.
+ThousandEyes • Using the Mathis model to estimate TCP throughput
+
+
+Koushik / CNNP Skill 12                                                            5/5
+
