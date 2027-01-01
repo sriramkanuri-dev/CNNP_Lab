@@ -1,0 +1,101 @@
+Koushik | Skill 24 # python3 skill24.py Koushik 1
+
+Skill 24 | Koushik | Step 01 | Offline Python lab
+Bulk packets per burst 7 service 2 ms
+
+Voice packets 12 service 1 ms
+
+Offered service time 68 ms over 40 ms
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 2
+
+Skill 24 | Koushik | Step 02 | Offline Python lab
+
+Voice waits (ms): [13, 11, 9, 20, 18, 16, 27, 25, 23, 34, 32, 30]
+Mean wait 21.50 ms
+
+P95 wait 34 ms
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 3
+
+Skill 24 | Koushik | Step 03 | Offline Python lab
+Voice waits (ms): [1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0]
+Mean voice 0.50 ms
+
+Mean bulk 21.00 ms
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 4
+
+Skill 24 | Koushik | Step 04 | Offline Python lab
+Policy Voice mean Voice P95 Bulk mean (ms)
+FIFO 21.50 34 16.50
+Priority 0.50 1 21.00
+Round robin 0.50 1 21.00
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 5
+
+Skill 24 | Koushik | Step 05 | Offline Python lab
+Branch B: B1, B2
+
+Branch C: Cl
+
+Branch D: no members
+
+Receivers 3 active branches 2
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 6
+
+Skill 24 | Koushik | Step 06 | Offline Python lab
+Unicast sends: 9
+
+Multicast sends: 6
+
+Shared source link: 3 copies -> 1 copy
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 7
+
+Skill 24 | Koushik | Step 07 | Offline Python lab
+After leave: 2 receivers, 1 branch, 4 sends
+
+After join: 3 receivers, 2 branches, 6 sends
+
+Active branches: ['B', 'D']
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 8
+
+Skill 24 | Koushik | Step 08 | Offline Python lab
+tl, t2, t3, t4 = (1000, 1031, 2000, 2049) us
+
+Mean path delay 40.0 us
+
+Slave minus master -9.0 us
+
+Clock correction +9.0 us
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 9
+
+Skill 24 | Koushik | Step 09 | Offline Python lab
+Timestamps (1000, 1051, 2000, 2049) us
+
+Actual offset -9 us estimated +1.0 us
+
+Residual -10.0 us
+
+Koushik | Skill 24 # fj
+Koushik | Skill 24 # python3 skill24.py Koushik 10
+Skill 24 | Koushik | Step 10 | Offline Python lab
+Policy P95 ms_ Clock error us Decision
+FIFO 34 0.0 FAIL
+Priority 1 10.0 FAIL
+Priority 1 0.0 PASS
+
+Round robin 1 0.0 PASS
+
+Koushik | Skill 24 # fj

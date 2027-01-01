@@ -1,0 +1,136 @@
+                                 CNNP- Skill 24
+                                         Koushik
+
+QUEUE DISCIPLINES, MULTICAST, AND PTP – Compare queue
+policies, model multicast delivery and test a real-time delay and clock-offset
+budget.
+Python 3 simulation • Open the folder containing skill24.py to run each step.
+
+STAGE 1 — Build a mixed workload
+Generate four bulk bursts, ten milliseconds apart. Add three voice packets per burst
+interval. Packet service is non-preemptive and the queue has no drop limit.
+python3 skill24.py Koushik 1
+
+
+
+
+STAGE 2 — Use a single FIFO queue
+Serve packets strictly in arrival order. For each voice packet subtract its arrival time
+from the start of service. Let the queue drain after the final burst.
+python3 skill24.py Koushik 2
+
+
+
+
+Observation — A voice packet arriving just behind a bulk burst must wait for the
+earlier packets to finish.
+
+
+
+
+Koushik / CNNP Skill 24                                                             1/5
+STAGE 3 — Give voice strict priority
+Choose a waiting voice packet whenever the link becomes free. A packet already in
+service still completes first.
+python3 skill24.py Koushik 3
+
+
+
+
+STAGE 4 — Alternate the two classes
+Use packet round robin while both classes are waiting. Compare mean bulk delay
+and nearest-rank voice P95 across the same arrivals.
+python3 skill24.py Koushik 4
+
+
+
+
+Observation — Priority protects voice at the expense of bulk traffic. Round robin
+gives each backlogged class turns, even when packet lengths differ.
+
+95th percentile of voice waiting time in ms
+FIFO                                                                            34
+Priority                                                                         1
+Round robin                                                                      1
+
+
+
+
+Koushik / CNNP Skill 24                                                       2/5
+STAGE 5 — Build a multicast tree
+Model group 239.1.1.1 behind one shared source link. A router forwards one copy
+to each subscribed branch. Each branch then sends a copy to each local member.
+python3 skill24.py Koushik 5
+
+
+
+
+STAGE 6 — Compare replication costs
+Count one transmission per traversed link. Each unicast path crosses a shared link,
+a branch link and one access link. Repeat for one multicast frame.
+python3 skill24.py Koushik 6
+
+
+
+
+Observation — Multicast replicates only at the branch point. Branch D has no
+members and receives no copy.
+
+Link transmissions for one message
+Unicast                                                                               9
+Multicast                                                                             6
+
+
+
+
+Koushik / CNNP Skill 24                                                         3/5
+STAGE 7 — Process membership changes
+Remove the final receiver from C and prune that branch. Add D1 to branch D and
+recompute the number of transmissions.
+python3 skill24.py Koushik 7
+
+
+
+
+STAGE 8 — Estimate the PTP clock offset
+Use synthetic microsecond timestamps. The master sends at t1, the slave receives at
+t2 and replies at t3, and the master receives at t4. Halve the difference between
+forward and reverse intervals.
+python3 skill24.py Koushik 8
+
+
+
+
+Observation — Equal forward and reverse delays let the four timestamps recover
+the configured offset exactly in this model.
+
+
+
+
+Koushik / CNNP Skill 24                                                        4/5
+STAGE 9 — Introduce path asymmetry
+Increase only the forward path by 20 µs. Calculate the residual clock error that
+remains after applying the estimated correction.
+python3 skill24.py Koushik 9
+
+
+
+
+STAGE 10 — Check the real-time acceptance limits
+Require voice P95 wait at most 3 ms, corrected clock error at most 5 µs and
+delivery to the three current group members with six link transmissions.
+python3 skill24.py Koushik 10
+
+
+
+
+RESULT — Strict priority reduced the voice P95 wait from 34 to 1 ms. Multicast
+used six link transmissions instead of nine. The asymmetric path left a 10 µs clock
+error and failed the timing check.
+Skyworks AN1202 • PTP timestamp calculations, page 7
+
+
+
+
+Koushik / CNNP Skill 24                                                            5/5
+
